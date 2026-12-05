@@ -1,0 +1,149 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Hero clip candidates, round 3</title>
+<!-- internal review page: previews stream from Pexels (free licence), nothing downloaded. Delete before launch. -->
+<style>body{margin:0;background:#111;color:#eee;font:14px system-ui}h1{font-size:15px;font-weight:500;padding:12px 10px 2px;margin:0}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}@media(max-width:700px){.g{grid-template-columns:1fr}}
+figure{margin:0;position:relative}video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+figcaption{position:absolute;left:6px;top:6px;background:#000b;padding:3px 8px;border-radius:4px}</style>
+<h1>Round 3: more food clips. Tell me the numbers you like.</h1>
+<div class="g" id="g"></div>
+<script>
+// [label, preview file, full-HD file]
+const C=[
+[
+"Egg bhurjee with pav (same filmmaker as keema)",
+"30044480/12888325_960_540_25fps",
+"30044480/12888329_1920_1080_25fps"
+],
+[
+"Eating curry with basmati",
+"40342177/17234189_960_540_30fps",
+"40342177/17234199_1920_1080_30fps"
+],
+[
+"Indian meal, curry and rice",
+"40342179/17234158_960_540_30fps",
+"40342179/17234175_1920_1080_30fps"
+],
+[
+"Kofta dish, copper bowl",
+"40342182/17234191_960_540_30fps",
+"40342182/17234197_1920_1080_30fps"
+],
+[
+"Indian food in a tray",
+"8811060/8811060-sd_960_540_25fps",
+"8811060/8811060-hd_1920_1080_25fps"
+],
+[
+"Indian lunch from above",
+"5834304/5834304-sd_960_540_24fps",
+"5834304/5834304-hd_1920_1080_24fps"
+],
+[
+"Curd rice",
+"35832582/15193690_960_540_50fps",
+"35832582/15193692_1920_1080_50fps"
+],
+[
+"Chicken sizzling in hot oil",
+"34438330/14592141_960_540_30fps",
+"34438330/14592143_1920_1080_30fps"
+],
+[
+"Stirring a green spinach dish",
+"39498954/16826535_960_540_50fps",
+"39498954/16826537_1920_1080_50fps"
+],
+[
+"Hot dish in a clay pot",
+"3015488/3015488-sd_960_540_24fps",
+"3015488/3015488-hd_1920_1080_24fps"
+],
+[
+"Garnishing with red chilies",
+"40347009/17239328_960_540_24fps",
+"40347009/17239330_1920_1080_24fps"
+],
+[
+"Chef garnishing a dish",
+"39452967/16802783_960_540_50fps",
+"39452967/16802787_1920_1080_50fps"
+],
+[
+"Salt over a smoking bowl",
+"3298789/3298789-sd_960_506_25fps",
+"3298789/3298789-hd_2048_1080_25fps"
+],
+[
+"Seasoning a dish as it cooks",
+"3195369/3195369-sd_960_540_25fps",
+"3195369/3195369-hd_1920_1080_25fps"
+],
+[
+"Gravy pour",
+"41327716/17715085_960_540_24fps",
+"41327716/17715087_1920_1080_24fps"
+],
+[
+"Thick gravy cooking",
+"5564267/5564267-sd_960_540_24fps",
+"5564267/5564267-hd_1920_1080_24fps"
+],
+[
+"Red sauce simmering",
+"19286020/19286020-sd_960_540_24fps",
+"19286020/19286020-hd_1920_1080_24fps"
+],
+[
+"Rajma stirred in a stone pot",
+"15685923/15685923-sd_960_540_30fps",
+"15685923/15685923-hd_1920_1080_30fps"
+],
+[
+"Red beans poured",
+"20497522/20497522-sd_960_540_25fps",
+"20497522/20497522-hd_1920_1080_25fps"
+],
+[
+"Butter melting in a hot pan",
+"3192053/3192053-sd_960_540_25fps",
+"3192053/3192053-hd_1920_1080_25fps"
+],
+[
+"Kebabs on charcoal",
+"35008170/14830777_960_540_50fps",
+"35008170/14830783_1920_1080_50fps"
+],
+[
+"Meat over flames",
+"32546598/13879989_960_540_24fps",
+"32546598/13879991_1920_1080_24fps"
+],
+[
+"Cooking flame",
+"20131338/20131338-sd_960_540_25fps",
+"20131338/20131338-hd_1920_1080_25fps"
+],
+[
+"Roti on the flame",
+"10038337/10038337-sd_960_540_30fps",
+"10038337/10038337-hd_1920_1080_30fps"
+],
+[
+"Indian spices",
+"28283517/12351598_960_540_30fps",
+"28283517/12351602_1920_1080_30fps"
+],
+[
+"Spoonful of spices",
+"4902157/4902157-sd_960_540_30fps",
+"4902157/4902157-hd_1920_1080_30fps"
+],
+[
+"Herbs on a bowl of soup",
+"3296887/3296887-sd_960_506_25fps",
+"3296887/3296887-hd_2048_1080_25fps"
+]
+];
+g.innerHTML=C.map(([n,f],i)=>`<figure><video src="https://videos.pexels.com/video-files/${f}.mp4" muted loop autoplay playsinline preload="metadata"></video><figcaption>${i+1} · ${n}</figcaption></figure>`).join("");
+</script>

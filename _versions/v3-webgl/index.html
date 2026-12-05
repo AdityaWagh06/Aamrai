@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aamrai Indian Kitchen &amp; Bar | Indian Restaurant in Jackson, TN</title>
+<meta name="description" content="Aamrai Indian Kitchen & Bar, 1938 Hwy 45 Bypass, Jackson, Tennessee. Tandoori kebabs, dum biryani, butter chicken, fresh naan, a full bar and a Sunday buffet. Rated 4.7 on Google.">
+<link rel="canonical" href="https://www.aamraijackson.com/">
+<meta name="theme-color" content="#0b0f0c">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Aamrai Indian Kitchen & Bar · Jackson, TN">
+<meta property="og:description" content="From our Aamrai to your plate. Authentic Indian food and a full bar on the 45 Bypass.">
+<meta property="og:url" content="https://www.aamraijackson.com/">
+<meta property="og:image" content="https://www.aamraijackson.com/img/sign.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600;62..125,800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="icon" href="img/logo-light.png">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+  "gsap": "https://esm.sh/gsap@3.12.5",
+  "lenis": "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs"
+} }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Aamrai Indian Kitchen & Bar",
+  "url": "https://www.aamraijackson.com/",
+  "telephone": "+1-731-343-2600",
+  "email": "info@aamraijackson.com",
+  "image": "https://www.aamraijackson.com/img/sign.jpg",
+  "logo": "https://www.aamraijackson.com/img/logo-light.png",
+  "servesCuisine": ["Indian", "North Indian", "South Indian", "Tandoori", "Indo-Chinese"],
+  "priceRange": "$$",
+  "acceptsReservations": "True",
+  "hasMenu": "https://www.aamraijackson.com/#menu",
+  "address": {"@type": "PostalAddress", "streetAddress": "1938 US-45 Bypass", "addressLocality": "Jackson", "addressRegion": "TN", "postalCode": "38305", "addressCountry": "US"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 35.6610587, "longitude": -88.8528124},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "15:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:00", "closes": "21:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "11:30", "closes": "21:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:30", "closes": "21:30"}
+  ],
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "180"},
+  "sameAs": ["https://www.instagram.com/aamrai_jackson/", "https://www.facebook.com/people/Aamrai-Jackson/61580566647469/"]
+}
+</script>
+</head>
+<body class="is-loading">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="loader__logo" src="img/logo-light.png" alt="">
+  <div class="loader__count"><span id="ldNum">0</span><i>%</i></div>
+  <p class="loader__line">Lighting the tandoor</p>
+  <div class="loader__bar"><i id="ldBar"></i></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span id="cursorTxt"></span></div>
+
+<header class="hd" id="hd">
+  <a class="hd__logo" href="#top" aria-label="Aamrai, home"><img src="img/logo-light.png" alt="Aamrai Indian Kitchen &amp; Bar"></a>
+  <nav class="hd__nav" aria-label="Main">
+    <a href="#story">Story</a>
+    <a href="#signatures">Signatures</a>
+    <a href="#menu">Menu</a>
+    <a href="#sunday">Sunday Buffet</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="pill" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener" data-magnet>Order · Reserve <b>&rarr;</b></a>
+  <button class="hd__toggle" aria-expanded="false" aria-controls="sheet"><span></span><span></span><em class="sr">Menu</em></button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <a href="#story">Story</a><a href="#signatures">Signatures</a><a href="#menu">Menu</a><a href="#sunday">Sunday Buffet</a><a href="#events">Catering</a><a href="#visit">Visit</a>
+  <p class="sheet__foot">1938 Hwy 45 Bypass, Jackson TN<br><a href="tel:+17313432600">(731) 343-2600</a></p>
+</div>
+
+<main id="main">
+
+<!-- HERO: the 3D dish is drawn in the canvas -->
+<section class="hero" id="top" data-scene="hero">
+  <p class="hero__kicker rise"><span>Indian Kitchen &amp; Bar</span><span>Jackson, Tennessee</span></p>
+  <h1 class="hero__h">
+    <span class="ln"><span class="w">From</span> <span class="w">our</span></span>
+    <span class="ln ln--big"><em class="w">Aamrai</em></span>
+    <span class="ln"><span class="w">to</span> <span class="w">your</span> <span class="w">plate.</span></span>
+  </h1>
+  <div class="hero__side rise">
+    <p>Tandoori kebabs, dum biryani, slow-cooked curries and naan from the clay oven, with a full bar on the 45 Bypass.</p>
+    <div class="hero__cta">
+      <a class="btn btn--gold" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener" data-magnet>Order online</a>
+      <a class="btn btn--ghost" href="#menu" data-magnet>See the menu</a>
+    </div>
+  </div>
+  <dl class="hero__facts rise">
+    <div><dt>Today</dt><dd id="status">Open daily</dd></div>
+    <div><dt>Call</dt><dd><a href="tel:+17313432600">(731) 343-2600</a></dd></div>
+    <div><dt>Rated</dt><dd>4.7 ★ on Google</dd></div>
+  </dl>
+  <a class="hero__scroll rise" href="#story" aria-label="Scroll to the story"><span>Scroll</span><i></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  <span>Tandoor</span><b>✦</b><span>Dum Biryani</span><b>✦</b><span>Butter Chicken</span><b>✦</b><span>Fresh Naan</span><b>✦</b><span>Full Bar</span><b>✦</b><span>Sunday Buffet</span><b>✦</b><span>Catering</span><b>✦</b>
+  <span>Tandoor</span><b>✦</b><span>Dum Biryani</span><b>✦</b><span>Butter Chicken</span><b>✦</b><span>Fresh Naan</span><b>✦</b><span>Full Bar</span><b>✦</b><span>Sunday Buffet</span><b>✦</b><span>Catering</span><b>✦</b>
+</div></div>
+
+<!-- 01 THE NAME -->
+<section class="name" id="story" data-scene="name">
+  <div class="name__text">
+    <p class="label rv">01 · The name</p>
+    <p class="name__word rv" lang="hi">अमराई</p>
+    <p class="name__say rv"><em>aam·rai</em> · a mango grove</p>
+    <p class="lead split">In India, the aamrai is the mango orchard at the edge of the village. In summer it is where everyone ends up: families in the shade, children climbing for the ripest fruit, food passed from hand to hand.</p>
+    <p class="body rv">That is the feeling behind our name. A place to gather, eat well and stay a little longer.</p>
+  </div>
+</section>
+
+<!-- 02 SIGNATURES: pinned 3D carousel -->
+<section class="sig" id="signatures" data-scene="sig">
+  <div class="sig__pin">
+    <div class="sig__head">
+      <p class="label">02 · From the kitchen</p>
+      <h2 class="sig__h">Six plates<br><em>we're known for</em></h2>
+    </div>
+    <div class="sig__card" id="sigCard" aria-live="polite">
+      <p class="sig__no"><b id="sNo">01</b><span>/ 06</span></p>
+      <h3 class="sig__n" id="sName"></h3>
+      <p class="sig__d" id="sDesc"></p>
+      <p class="sig__meta"><span class="sig__p" id="sPrice"></span><span class="tags" id="sTags"></span></p>
+    </div>
+    <div class="sig__bar"><i id="sBar"></i></div>
+    <ol class="sig__list" id="sList"></ol>
+  </div>
+</section>
+
+<!-- 03 THE CHEF -->
+<section class="chef" data-scene="chef">
+  <figure class="chef__img reveal"><img src="img/prawn-bowl.jpg" alt="A plated prawn dish at Aamrai" loading="lazy" data-speed="-0.08"></figure>
+  <div class="chef__body">
+    <p class="label rv">03 · The chef</p>
+    <h2 class="h2 split">From hotel school in India to a Michelin-starred kitchen in New York. Then, Jackson.</h2>
+    <p class="body rv">Executive chef and owner <strong>Akshay Waghoure</strong> trained in hotel management in India, then cooked in Green Bay and New York, including in a Michelin-starred restaurant. He chose Jackson because the city was growing and he saw a need for his kind of food.</p>
+    <p class="body rv">Aamrai opened on <strong>Mother's Day, May 10, 2026</strong>. Every sauce and dressing is made in-house.</p>
+    <blockquote class="quote rv">“It’s not typical Indian spices.”<cite>Akshay Waghoure to <a href="https://www.wbbjtv.com/2026/06/24/whats-new-wednesday-aamrai-indian-kitchen-bar/" target="_blank" rel="noopener">WBBJ 7</a></cite></blockquote>
+  </div>
+</section>
+
+<!-- 04 THE ROOM -->
+<section class="room" data-scene="room">
+  <div class="room__head">
+    <p class="label rv">04 · The room</p>
+    <h2 class="h2 split">Deep green walls, warm light and a long bar.</h2>
+  </div>
+  <figure class="room__wide reveal"><img src="img/room-bar.jpg" alt="The Aamrai dining room and bar, with green walls and orange bar stools" loading="lazy" data-speed="0.1"></figure>
+  <div class="room__row">
+    <figure class="room__small reveal"><img src="img/room.jpg" alt="Tables and banquettes in the Aamrai dining room" loading="lazy" data-speed="-0.06"></figure>
+    <div>
+      <p class="body rv">Orange banquettes, comfortable chairs and a full bar for cocktails before dinner. Easy to reach on the 45 Bypass, with plenty of parking and step-free access throughout.</p>
+      <p class="quote quote--sm rv">“The place is very cozy and welcoming!”<cite>Ven C., Google review</cite></p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SUNDAYS -->
+<section class="sunday" id="sunday" data-scene="sunday">
+  <div class="sunday__text">
+    <p class="label rv">05 · Sundays</p>
+    <h2 class="sunday__h split">The Sunday Buffet</h2>
+    <div class="sunday__prices rv">
+      <div><b>$16.99</b><span>Adults</span></div>
+      <div><b>$9.99</b><span>Kids</span></div>
+    </div>
+    <p class="body rv">Chaat, tandoori starters, curries, biryani, fresh naan and Indian sweets, laid out every Sunday. The spread changes each week; we post it on <a href="https://www.instagram.com/aamrai_jackson/" target="_blank" rel="noopener">Instagram</a>.</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu" data-scene="menu">
+  <div class="menu__top">
+    <p class="label label--ink">The menu</p>
+    <h2 class="menu__h">Eat <em>with us</em></h2>
+    <p class="menu__note">Tell us how spicy you like it.<br>A gratuity is added for parties of 6 or more.</p>
+  </div>
+  <div class="menu__grid">
+    <aside class="menu__side">
+      <label class="search"><span class="sr">Search the menu</span><input id="mSearch" type="search" placeholder="Search dishes…" autocomplete="off"></label>
+      <div class="chips" id="mDiet" role="group" aria-label="Dietary filters"></div>
+      <nav class="menu__cats" id="mCats" aria-label="Menu sections"></nav>
+    </aside>
+    <div class="menu__list" id="mList" aria-live="polite"></div>
+  </div>
+  <div class="menu__foot">
+    <p class="legend" id="mLegend"></p>
+    <a class="btn btn--ink" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener" data-magnet>Order for pickup or delivery &rarr;</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="words" data-scene="words">
+  <p class="label rv">06 · Word of mouth</p>
+  <p class="words__score rv"><b>4.7</b><span>★★★★★</span><span>from 180 Google reviews</span></p>
+  <div class="words__list">
+    <blockquote class="rv">“Food was beautifully plated and colorfully artistic.”<cite>Judith K.</cite></blockquote>
+    <blockquote class="rv">“Food was amazing, and the place is very cozy and welcoming!”<cite>Ven C.</cite></blockquote>
+    <blockquote class="rv">“We enjoyed the butter chicken and saffron chicken korma with garlic naan!”<cite>Google review</cite></blockquote>
+  </div>
+  <a class="link rv" href="https://maps.google.com/?cid=14664800324958324052" target="_blank" rel="noopener">Read all reviews on Google &rarr;</a>
+</section>
+
+<!-- CATERING -->
+<section class="events" id="events" data-scene="events">
+  <p class="label label--ink rv">Catering &amp; private events</p>
+  <h2 class="h2 h2--ink split">Let our kitchen cook for your celebration.</h2>
+  <div class="events__cols">
+    <div class="rv"><span>01</span><h3>Weddings</h3><p>Indian wedding menus for every function, cooked by our kitchen for your guests.</p></div>
+    <div class="rv"><span>02</span><h3>Corporate events</h3><p>Office lunches and company gatherings across the Jackson area.</p></div>
+    <div class="rv"><span>03</span><h3>Private celebrations</h3><p>Birthdays, anniversaries and family gatherings, at our place or yours.</p></div>
+  </div>
+  <p class="events__contact rv">Call <a href="tel:+17313432600">(731) 343-2600</a> or email <a href="mailto:info@aamraijackson.com?subject=Catering%20enquiry">info@aamraijackson.com</a></p>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit" data-scene="visit">
+  <div class="visit__info">
+    <p class="label rv">Come and visit</p>
+    <h2 class="h2 split">On the 45 Bypass, north Jackson.</h2>
+    <address class="rv">1938 Hwy 45 Bypass<br>Jackson, TN 38305</address>
+    <p class="visit__contact rv"><a href="tel:+17313432600">(731) 343-2600</a> · <a href="tel:+17313432694">(731) 343-2694</a><br><a href="mailto:info@aamraijackson.com">info@aamraijackson.com</a></p>
+    <table class="hours rv" id="hours" aria-label="Opening hours"></table>
+    <p class="visit__links rv">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Aamrai+Indian+Kitchen+%26+Bar%2C+1938+US-45+BYP%2C+Jackson%2C+TN+38305" target="_blank" rel="noopener">Directions</a>
+      <a href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener">Order &amp; reserve</a>
+      <a href="https://www.instagram.com/aamrai_jackson/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/people/Aamrai-Jackson/61580566647469/" target="_blank" rel="noopener">Facebook</a>
+    </p>
+  </div>
+  <div class="visit__map reveal">
+    <iframe title="Map: Aamrai Indian Kitchen & Bar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Aamrai%20Indian%20Kitchen%20%26%20Bar%2C%201938%20US-45%20BYP%2C%20Jackson%2C%20TN%2038305&z=15&output=embed"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <p class="ft__big" aria-hidden="true">Aamrai</p>
+  <div class="ft__row">
+    <img class="ft__logo" src="img/logo-light.png" alt="Aamrai Indian Kitchen &amp; Bar">
+    <p>1938 Hwy 45 Bypass<br>Jackson, TN 38305</p>
+    <p><a href="tel:+17313432600">(731) 343-2600</a><br><a href="mailto:info@aamraijackson.com">info@aamraijackson.com</a></p>
+    <p><a href="https://www.instagram.com/aamrai_jackson/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/people/Aamrai-Jackson/61580566647469/" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+  <p class="ft__legal">© <span id="yr"></span> Aamrai Indian Kitchen &amp; Bar · From our Aamrai to your plate.</p>
+</footer>
+
+<nav class="qb" aria-label="Quick actions">
+  <a href="tel:+17313432600">Call</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Aamrai+Indian+Kitchen+%26+Bar%2C+1938+US-45+BYP%2C+Jackson%2C+TN+38305" target="_blank" rel="noopener">Directions</a>
+  <a class="qb__main" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener">Order online</a>
+</nav>
+
+<script src="data.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script type="module" src="scene.js?v=8"></script>
+</body>
+</html>

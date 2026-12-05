@@ -1,0 +1,8 @@
+# full-length stock originals (re-cut source for site/video); ~50 MB, re-downloadable from Pexels
+footage/
+# client price quote: kept out of the repo in case it is ever made public
+Quotation-Aamrai.html
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

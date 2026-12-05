@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photo shortlist · Aamrai</title>
+<style>
+  /* Internal review page (not linked from the site; delete before launch). Photos are shown from Pexels, nothing is downloaded. */
+  body{margin:0;background:#f4ede0;color:#2a0c12;font:15px/1.5 Manrope,system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:2;background:#2a0c12;color:#f6f1e7;padding:16px 5vw;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  header h1{margin:0;font:400 24px Georgia,serif}
+  header p{margin:0;font-size:13px;opacity:.75}
+  button{font:600 12px Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;border-radius:99px;padding:12px 20px;background:#c9a24b;color:#241a06;cursor:pointer}
+  main{padding:20px 5vw 80px}
+  h2{font:600 11px Manrope,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8f6a22;margin:44px 0 8px;border-bottom:1px solid #d9ccb3;padding-bottom:8px}
+  .dish{margin:22px 0}
+  .dish h3{margin:0 0 10px;font:400 22px Georgia,serif}
+  .dish h3 small{font:600 12px Manrope,system-ui,sans-serif;color:#8f6a22;margin-left:8px}
+  .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  label{position:relative;display:block;border-radius:12px;overflow:hidden;background:#e8dcc5;cursor:pointer;outline:3px solid transparent;transition:outline-color .2s}
+  label img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  label input{position:absolute;top:10px;left:10px;width:22px;height:22px;accent-color:#2a0c12}
+  label:has(input:checked){outline-color:#2a0c12}
+  label a{position:absolute;right:8px;bottom:8px;background:rgba(42,12,18,.8);color:#f6f1e7;font-size:11px;padding:4px 9px;border-radius:99px;text-decoration:none}
+  .note{font-size:13px;color:#6b5a48;margin:4px 0 0}
+  #out{white-space:pre-wrap;background:#fff;border-radius:10px;padding:14px;margin-top:14px;font:13px ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Photo shortlist</h1><p>Tick the photos you like (any number per dish), then press “Copy my picks” and send it to me.</p></div>
+  <button id="copy">Copy my picks</button>
+</header>
+<main id="list"></main>
+<script>
+// [section, dish (as on the menu), price, [Pexels photo ids], note]
+const PICKS = [
+  ["Starters & Chaat", "Samosa", 7, [23286188, 19659579, 37153389]],
+  ["Starters & Chaat", "Onion Pakoda", 12, [40915770, 29547418, 38298052]],
+  ["Starters & Chaat", "Pani Puri", 7, [13063313, 40000376, 12318206]],
+  ["Starters & Chaat", "Samosa Chaat", 12, [14477873, 16171917, 36170557]],
+  ["Indo-Chinese", "Paneer Chilli", 14, [29631468, 29631461]],
+  ["Indo-Chinese", "Chicken Lollipop", 14, [7868115, 28674546], "Closest available: fried drumettes, not sauced lollipops."],
+  ["Grills & Tandoor", "Paneer Afghani / Hariyali Tikka", 18, [8414639, 29173105, 37303315]],
+  ["Grills & Tandoor", "Malai Kabab (Chicken)", 18, [9609850]],
+  ["Grills & Tandoor", "Tandoori Platter", 40, [20371522, 36701469, 29173119, 9609836]],
+  ["Grills & Tandoor", "Lamb Chop", 27, [17493404, 13443236, 21558631]],
+  ["Grills & Tandoor", "Zingai Aatish (prawns)", 18, [9646857, 39853118]],
+  ["Curries", "Aamrai Butter Chicken Masala", 16, [37295815, 9738981, 29685054, 40262819]],
+  ["Curries", "Aamrai Paneer Butter Masala", 16, [11188417]],
+  ["Curries", "Palak Paneer", 14, [31249589, 40674212]],
+  ["Curries", "Dal Makhani", 14, [37182513, 37182514, 28674561]],
+  ["Curries", "Malai Kofta", 15, [36651769]],
+  ["Curries", "Chana Masala", 14, [9287035, 9287032]],
+  ["Biryani", "Chicken Dum Biryani", 16, [4224304, 16020573, 4224305]],
+  ["Biryani", "Goat Biryani", 21, [9609856, 5695615]],
+  ["Breads & Desserts", "Garlic Naan", 7, [16851842, 35066813, 38579059]],
+  ["Breads & Desserts", "Gulab Jamun", 10, [15014918, 9198596, 7406888]],
+];
+const thumb = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+let sec = "", html = "";
+for (const [s, n, p, ids, note] of PICKS) {
+  if (s !== sec) { html += `<h2>${s}</h2>`; sec = s; }
+  html += `<div class="dish"><h3>${n}<small>$${p}</small></h3>${note ? `<p class="note">${note}</p>` : ""}<div class="row">` +
+    ids.map((id) => `<label><img src="${thumb(id)}" alt="${n} option" loading="lazy"><input type="checkbox" data-dish="${n}" value="${id}">` +
+      `<a href="https://www.pexels.com/photo/${id}/" target="_blank" rel="noopener">View</a></label>`).join("") + `</div></div>`;
+}
+document.getElementById("list").innerHTML = html + `<div id="out" hidden></div>`;
+document.getElementById("copy").onclick = async () => {
+  const picks = [...document.querySelectorAll("input:checked")].map((c) => `${c.dataset.dish}: pexels ${c.value}`);
+  const text = picks.length ? picks.join("\n") : "No photos ticked yet.";
+  const out = document.getElementById("out"); out.hidden = false; out.textContent = text; out.scrollIntoView({ behavior: "smooth" });
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+};
+</script>
+</body>
+</html>
