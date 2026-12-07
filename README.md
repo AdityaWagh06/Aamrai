@@ -13,7 +13,7 @@ Files: `site/index.html`, `site/styles.css`, `site/data.js` (menu, hours, the 6 
 | Email | info@aamraijackson.com | own site |
 | Hours | Sun 11am–3pm & 5–9pm · Mon–Thu 11:30am–9pm · Fri–Sat 11:30am–9:30pm | Google Maps (matches Uber Eats) |
 | Rating | 4.7★, 180 Google reviews | Google Maps |
-| Chef-owner | Akshay Waghoure (India hotel mgmt → Green Bay → NYC Michelin-starred kitchen) | WBBJ 7, 24 Jun 2026 |
+| Chef-owner | Akshay Waghchoure (India hotel mgmt → Green Bay → NYC Michelin-starred kitchen) | WBBJ 7, 24 Jun 2026 |
 | Opened | 10 May 2026 (Mother's Day) | WBBJ 7, opening banners |
 | Tagline | "Authentic Indian Flavors · From our Aamrai to your plate" | Instagram bio |
 | Sunday Buffet | $16.99 adults / $9.99 kids, menu changes weekly | Instagram posts |
