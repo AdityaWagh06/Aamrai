@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-poster.jpg">
-<link rel="stylesheet" href="styles.css?v=76">
+<link rel="stylesheet" href="styles.css?v=77">
 <link rel="icon" href="img/crest.png">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "servesCuisine": ["Indian", "North Indian", "South Indian", "Tandoori", "Indo-Chinese"],
   "priceRange": "$$",
   "acceptsReservations": "True",
-  "hasMenu": "https://www.aamraijackson.com/#menu",
+  "hasMenu": "https://www.aamraijackson.com/menu",
   "address": {"@type": "PostalAddress", "streetAddress": "1938 US-45 Bypass", "addressLocality": "Jackson", "addressRegion": "TN", "postalCode": "38305", "addressCountry": "US"},
   "geo": {"@type": "GeoCoordinates", "latitude": 35.6610587, "longitude": -88.8528124},
   "openingHoursSpecification": [
@@ -172,17 +172,11 @@
 <section class="sec" id="cuisine">
   <div class="container">
     <header class="head head--split reveal">
-      <div><span class="eyebrow">The Menu</span><h2 class="h2">Every dish, <em>every price</em></h2></div>
-      <p class="head__p">Straight from our printed dine-in menu: tandoor grills, Indo-Chinese, chaat, paneer specials, slow-cooked curries, biryani, breads and sweets.</p>
+      <div><span class="eyebrow">The Menu</span><h2 class="h2">A first <em>taste</em></h2></div>
+      <p class="head__p">Six plates from a menu of 74, from the tandoor to the dum pot. Our three most-liked are marked.</p>
     </header>
-    <div class="mbar reveal">
-      <div class="mbar__chips" id="chips" role="group" aria-label="Menu courses"></div>
-      <label class="mbar__search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg>
-        <input id="msearch" type="search" placeholder="Search the menu" aria-label="Search the menu" autocomplete="off"></label>
-    </div>
-    <p class="mcount" id="mcount" aria-live="polite"></p>
-    <div class="mgrid" id="mgrid"></div>
-    <div class="mfoot"><p class="legend" id="legend"></p><a class="btn btn-ink" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener">Order for pickup <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div>
+    <div class="mgrid mgrid--teaser reveal" id="teaser"></div>
+    <div class="mfoot mfoot--center reveal"><a class="btn btn-ink" href="menu.html">View full menu <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a><a class="btn btn-line" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener">Order online <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div>
   </div>
 </section>
 
@@ -274,8 +268,8 @@
   <div class="container ft__legal"><span>© <span id="yr"></span> Aamrai Indian Kitchen &amp; Bar</span><span>Jackson, Tennessee</span></div>
 </footer>
 
-<script src="data.js?v=43"></script>
-<script src="app.js?v=75"></script>
+<script src="data.js?v=44"></script>
+<script src="app.js?v=77"></script>
 <script type="module">
   import Lenis from "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
