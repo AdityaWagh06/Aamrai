@@ -4,10 +4,14 @@
   --bg:#f7f3ec; --sand:#efe7da; --paper:#fcfaf6;
   --ink:#221713; --ink2:rgba(34,23,19,.72); --dim:rgba(34,23,19,.5); --line:rgba(34,23,19,.13);
   --gold:#9c7633; --gold-lt:#c9a24b;
-  --serif:"Bodoni Moda",Didot,"Times New Roman",serif;
+  --serif:"Aamrai Num","Bodoni Moda",Didot,"Times New Roman",serif;
+  /* "Aamrai Num" = Lora, used for the digits 0-9 only (@font-face below): Bodoni draws numerals with hairlines that vanish, e.g. the 4 */
   --sans:"General Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
+/* digits only: Lora (SIL Open Font License), subset to 0-9 */
+@font-face{font-family:"Aamrai Num";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/lora-num.woff2) format("woff2");unicode-range:U+30-39}
+@font-face{font-family:"Aamrai Num";font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/lora-num-italic.woff2) format("woff2");unicode-range:U+30-39}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 html.lenis,html.lenis body{height:auto}
@@ -107,7 +111,7 @@ a[href^="tel:"]{white-space:nowrap}
 .hero__in.container{position:relative;width:100%;margin:0;padding:0 48px clamp(56px,9vh,110px)}
 .hero__kicker{display:flex;align-items:center;gap:16px;font:500 clamp(12px,.85vw,14.5px)/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#ecd3a0;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .hero__kicker::before{content:"";flex:none;width:44px;height:1px;background:#c9a24b}
-.hero__title{margin-top:18px;font:400 clamp(46px,5.6vw,112px)/1.02 "Bodoni Moda",serif;font-optical-sizing:auto;letter-spacing:-.02em;color:#fff;max-width:13ch;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.hero__title{margin-top:18px;font:400 clamp(46px,5.6vw,112px)/1.02 var(--serif);font-optical-sizing:auto;letter-spacing:-.02em;color:#fff;max-width:13ch;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.3)}
 .hero__btns{display:flex;gap:12px;margin-top:clamp(26px,3vh,40px);flex-wrap:wrap}
 .hbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:16px;font:500 16px/1 var(--sans);transition:background .3s,transform .4s var(--ease)}
 .hbtn span{font-size:20px;line-height:0;transform:translateY(-1px)}
@@ -427,13 +431,15 @@ body:has(.hd.hide) .mbar{top:14px}
 }
 
 /* ===== story page ===== */
-.shero{display:grid;grid-template-columns:1.15fr 1fr;min-height:100svh;background:var(--bg)}
-.shero__ph{position:relative;overflow:hidden}
-.shero__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shero__in{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:140px clamp(32px,6vw,110px) 80px}
-.shero__t{margin-top:22px;font:400 clamp(48px,5.4vw,96px)/1.02 var(--serif);font-optical-sizing:auto;letter-spacing:-.02em;color:var(--ink)}
+.shero{padding:clamp(130px,14vw,180px) 0 clamp(40px,5vw,70px)}
+.shero__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.shero__in{display:flex;flex-direction:column;align-items:flex-start}
+.shero__t{margin-top:22px;font:400 clamp(48px,5.4vw,92px)/1.02 var(--serif);font-optical-sizing:auto;letter-spacing:-.02em;color:var(--ink)}
 .shero__t em{display:block;font-style:italic;color:var(--gold)}
 .shero__p{margin:28px 0 34px;max-width:40ch;font-size:17px;line-height:1.7;color:var(--ink2)}
+.shero__ph{position:relative;justify-self:center;width:min(100%,440px)}
+.shero__ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 12px 12px;outline:1px solid rgba(156,118,51,.5);outline-offset:12px}
+.shero__ph figcaption{margin-top:34px;text-align:center;font:400 italic 16px/1 var(--serif);color:var(--dim)}
 .meaning{padding:clamp(90px,10vw,140px) 0;text-align:center}
 .meaning__word{font:400 clamp(44px,5vw,72px)/1.1 var(--serif);color:var(--ink)}
 .meaning__word span{display:block;margin-top:14px;font:600 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
@@ -473,9 +479,9 @@ body:has(.hd.hide) .mbar{top:14px}
 .sinvite__btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 @media (max-width:1100px){.journey__list{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
-  .shero{grid-template-columns:1fr;min-height:0}
-  .shero__ph{aspect-ratio:4/3;order:2}
-  .shero__in{padding:120px 20px 44px}
+  .shero{padding:116px 0 30px}
+  .shero__grid{grid-template-columns:1fr;gap:56px}
+  .shero__ph{width:min(78%,340px)}
   .fires__row{grid-template-columns:1fr;gap:48px}
   .fire__ph{aspect-ratio:4/3;border-radius:14px}
   .numbers__row{grid-template-columns:1fr 1fr;row-gap:36px}
