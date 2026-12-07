@@ -1,0 +1,8 @@
+# only site/ is the website; keep working files out of the upload
+source/
+_versions/
+footage/
+serve.py
+README.md
+site/hero-clips.html
+site/shortlist.html
