@@ -85,41 +85,55 @@
     console.assert($$("#teaser .dish").length === TEASER.length, "every teaser dish must be on the menu");
   }
 
-  /* menu page: course chips + search over the whole printed menu */
+  /* menu page: course tiles + sticky chips + search over the whole printed menu and the bar */
   if ($("#mgrid")) {
-  const COURSES = [
-    ["Starters & Chaat", ["Appetizer · Veg", "Appetizer · Non-Veg", "Soup", "Chaat Snack Corner"]],
-    ["Grills & Tandoor", ["Tandoori · Veg", "Tandoori · Non-Veg"]],
-    ["Indo-Chinese", ["Indo-Chinese · Veg", "Indo-Chinese · Non-Veg"]],
-    ["Curries & Paneer", ["Paneer Special", "Authentic Indian · Veg", "Authentic Indian · Non-Veg"]],
-    ["Biryani", ["Biryani Special"]],
-    ["Breads & Desserts", ["Bread Specials", "Dessert"]],
+  const BAR_C = "Bar & Drinks";
+  const COURSES = [  // [label, food sections, tile photo]
+    ["Starters & Chaat", ["Appetizer · Veg", "Appetizer · Non-Veg", "Soup", "Chaat Snack Corner"], "samosa"],
+    ["Grills & Tandoor", ["Tandoori · Veg", "Tandoori · Non-Veg"], "tandoori-platter"],
+    ["Indo-Chinese", ["Indo-Chinese · Veg", "Indo-Chinese · Non-Veg"], "chicken-chilli"],
+    ["Curries & Paneer", ["Paneer Special", "Authentic Indian · Veg", "Authentic Indian · Non-Veg"], "aamrai-butter-chicken-masala"],
+    ["Biryani", ["Biryani Special"], "chicken-dum-biryani"],
+    ["Breads & Desserts", ["Bread Specials", "Dessert"], "garlic-naan"],
+    [BAR_C, [], ""],
   ];
   const used = COURSES.flatMap((c) => c[1]);
   console.assert(used.length === MENU.length && MENU.every((s) => used.includes(s.c)), "courses must cover every menu section exactly once");
-  const total = dishes.length;
+  const BI = COURSES.length - 1;  // index of the bar
+  const nFood = (i) => COURSES[i][1].reduce((a, c) => a + MENU.find((s) => s.c === c).items.length, 0);
+  const nBar = BAR.reduce((a, s) => a + s.items.length, 0), total = dishes.length + nBar;
   $("#legend").textContent = Object.entries(TAGS).map(([k, v]) => `${k} ${v}`).join(" · ") + ". A gratuity is added for parties of 6 or more. Photos show the style of each dish; plating may differ.";
-  let course = -1, q = "";
-  $("#chips").innerHTML = ["All", ...COURSES.map((c) => c[0])].map((n, i) => `<button class="chip" data-i="${i - 1}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
+  let course = location.hash === "#bar" ? BI : -1, q = "";
+  const labels = [["All", total + " items", "img/crest.png"], ...COURSES.map(([n, , ph], i) => [n, i === BI ? nBar + " drinks" : nFood(i) + " dishes", i === BI ? "img/bar/cocktails.jpg" : `img/menu/${ph}.jpg`])];
+  $("#tiles").innerHTML = labels.map(([n, c, im], i) => `<button class="ctile${i ? "" : " ctile--all"}" data-i="${i - 1}" aria-pressed="${i - 1 === course}"><span class="ctile__ph"><img src="${im}" alt="" loading="lazy"></span><b>${esc(n)}</b><small>${c}</small></button>`).join("");
+  $("#chips").innerHTML = labels.map(([n], i) => `<button class="chip" data-i="${i - 1}" aria-pressed="${i - 1 === course}">${esc(n)}</button>`).join("");
+  const drink = (d) => `<div class="drink"><div class="drink__top"><h4>${esc(d[0])}</h4><i aria-hidden="true"></i><b>${esc(d[3])}</b></div>${d[1] ? `<p class="drink__ing">${esc(d[1])}</p>` : ""}${d[2] ? `<p class="drink__d">${esc(d[2])}</p>` : ""}</div>`;
+  const barSec = (s, k) => `<section class="bsec${k % 2 ? " bsec--flip" : ""}"><div class="bsec__ph"><img src="${s.img}" alt="" loading="lazy"></div>
+    <div class="bsec__in"><h3 class="bsec__h">${esc(s.c)}</h3><p class="bsec__note">${esc(s.note)}</p>${s.items.map(drink).join("")}</div></section>`;
   const renderMenu = () => {
-    const words = q.toLowerCase().trim();
-    const secs = (course < 0 || words ? MENU : MENU.filter((s) => COURSES[course][1].includes(s.c)))
-      .map((s) => ({ c: s.c, items: s.items.filter((d) => !words || (d.n + " " + d.d + " " + s.c).toLowerCase().includes(words)) })).filter((s) => s.items.length);
-    const n = secs.reduce((a, s) => a + s.items.length, 0);
-    $("#mcount").textContent = words ? `${n} of ${total} dishes match “${q.trim()}”` : `${n} dishes`;
-    $("#mgrid").innerHTML = n ? secs.map((s) => `<h3 class="mgrid__h">${esc(s.c)}<small>${s.items.length} ${s.items.length > 1 ? "dishes" : "dish"}</small></h3>${s.items.map(card).join("")}`).join("")
-      : `<p class="mgrid__none">Nothing on the menu matches that. Try “paneer”, “biryani” or “naan”.</p>`;
+    const words = q.toLowerCase().trim(), has = (t) => !words || t.toLowerCase().includes(words);
+    const food = (words || course < 0 ? MENU : course === BI ? [] : MENU.filter((s) => COURSES[course][1].includes(s.c)))
+      .map((s) => ({ c: s.c, items: s.items.filter((d) => has(d.n + " " + d.d + " " + s.c)) })).filter((s) => s.items.length);
+    const bar = (words || course < 0 || course === BI ? BAR : [])
+      .map((s) => ({ ...s, items: s.items.filter((d) => has(d.join(" ") + " " + s.c)) })).filter((s) => s.items.length);
+    const n = food.reduce((a, s) => a + s.items.length, 0) + bar.reduce((a, s) => a + s.items.length, 0);
+    $("#mcount").textContent = words ? `${n} of ${total} items match “${q.trim()}”` : course === BI ? `${n} drinks` : course < 0 ? `${dishes.length} dishes · ${nBar} drinks` : `${n} dishes`;
+    $("#mgrid").innerHTML = !n ? `<p class="mgrid__none">Nothing on the menu matches that. Try “paneer”, “biryani”, “naan” or “lassi”.</p>`
+      : food.map((s) => `<h3 class="mgrid__h">${esc(s.c)}<small>${s.items.length} ${s.items.length > 1 ? "dishes" : "dish"}</small></h3>${s.items.map(card).join("")}`).join("")
+        + (bar.length ? `<h3 class="mgrid__h mgrid__h--bar" id="bar">The Bar<small>${bar.reduce((a, s) => a + s.items.length, 0)} drinks</small></h3>${bar.map(barSec).join("")}` : "");
   };
-  $("#chips").addEventListener("click", (e) => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    course = +b.dataset.i; q = ""; $("#msearch").value = ""; $("#chips").classList.remove("off");
-    $$(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+  const pick = (i) => {
+    course = i; q = ""; $("#msearch").value = ""; $("#chips").classList.remove("off");
+    $$("[data-i]").forEach((c) => c.setAttribute("aria-pressed", +c.dataset.i === i));
     renderMenu();
-    const top = $(".mbar").getBoundingClientRect().top + scrollY - 90;  // back to the top of the list
-    if (scrollY > top) window.lenis ? window.lenis.scrollTo(top) : scrollTo({ top, behavior: "smooth" });
-  });
+    $(`.chip[data-i="${i}"]`).scrollIntoView({ block: "nearest", inline: "center" });  // keep the chosen chip in view on phones
+    const top = $("#mlist").getBoundingClientRect().top + scrollY - 70;  // jump to the start of the list
+    window.lenis ? window.lenis.scrollTo(top) : scrollTo({ top, behavior: calm ? "auto" : "smooth" });
+  };
+  [$("#tiles"), $("#chips")].forEach((el) => el.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) pick(+b.dataset.i); }));
   $("#msearch").addEventListener("input", (e) => { q = e.target.value; $("#chips").classList.toggle("off", !!q.trim()); renderMenu(); });
   renderMenu();
+  console.assert(nBar === 27 && $$(".ctile").length === COURSES.length + 1, "bar menu and course tiles");
   }
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !nav.hidden) setNav(false); });
 

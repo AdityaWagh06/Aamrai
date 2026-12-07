@@ -113,5 +113,49 @@ const TAGS = { V: "Vegetarian", D: "Dairy", DF: "Dairy free", G: "Gluten", GF: "
 // Every dish has a photo at img/menu/<slug>.jpg. Stock (Pexels, free licence) except Vada Pav and Veg Dragon Roll, which are the kitchen's own.
 const dishImg = (n) => "img/menu/" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".jpg";
 
+// BAR: the restaurant's printed beverage menu (2 pages, supplied Dec 2026). Each drink: [name, what's in it, description, price as printed].
+// Wines are priced by the glass | bottle.
+const BAR = [
+  { c: "Signature House Cocktails", note: "Rooted in India. Crafted for today.", img: "img/bar/cocktails.jpg", items: [
+    ["Aamrai", "Kentucky Bourbon, Raw-Mango Shrub, Ginger Beer", "A golden tropical twist on a Kentucky Mule celebrating the shade of the mango tree; tart green mango meets rich smoky bourbon.", "$15"],
+    ["Kokum Sour", "Gin, Botanical Elderflower, Tart Kokum, Faba", "Deep crimson coastal fruit creates a striking, velvety sour balanced beautifully with elegant wild elderflower.", "$15"],
+    ["Tambada", "Gin, Passionfruit, Sparkling Coconut Water", "A light, crisp, and exceptionally hydrating Tom Collins update topped with sweet golden passionfruit layers.", "$15"],
+    ["Elaichi", "Bourbon, Cardamom, Fresh-Squeezed Lemon", "A masterclass sour balancing bold whiskey against hand-pressed citrus and a fragrant aromatic touch of crushed cardamom pods.", "$13"],
+    ["Gulaab", "Bourbon, Slow-Cooked Gulkand, Cardamom, Bitters", "An aromatic rose Old-Fashioned infused with luxurious sweet rose petal preserves and a warming hint of cracked cardamom.", "$13"],
+    ["Amrud", "Tequila Reposado, Pink Guava, Chili, Tajín Rim", "Vibrant pink tropical guava pairs with a seductive whisper of fresh chili heat, finished with a zesty Tajín rim.", "$13"],
+    ["Rasbhari", "Vodka, Wild Raspberry, Distilled Rose Water", "A brilliant crimson iced tea blending sun-ripened berries, cold tea notes, and a floral mist of fresh rose water.", "$15"],
+  ]},
+  { c: "Zero-Proof Delights", note: "Refreshing traditions. Reimagined.", img: "img/bar/zero-proof.jpg", items: [
+    ["Aam-Panna", "Green Mango, Lemongrass, Lime, Ginger Beer", "", "$9"],
+    ["Raspberry-Rose Iced Tea", "Raspberry Rose Syrup, Fresh Lemon, Cold-Brewed Iced Tea", "", "$9"],
+    ["Passionfruit Lemonade", "Passionfruit, Coconut Water, Fresh Lemon, Club Soda", "", "$9"],
+  ]},
+  { c: "Traditions & Sodas", note: "Timeless flavors. Always in season.", img: "img/bar/traditions.jpg", items: [
+    ["Traditional Lassi", "Mango, Sweet or Salted", "Creamy chilled yogurt blended to perfection.", "$4.99"],
+    ["Spiced Buttermilk (Chaas)", "", "Cooling house-whipped churned yogurt seasoned with roasted cumin and fresh herbs.", "$4.99"],
+    ["Authentic Masala Chai", "", "Robust black tea slowly simmered with fresh ginger, crushed green cardamom, and whole milk.", "$3.99"],
+    ["House Iced Tea & Lemonade", "", "Freshly brewed golden iced tea or fresh hand-squeezed citrus refreshment.", "$2.99"],
+    ["Fountain Sodas", "Coca-Cola, Diet Coke, Sprite, Dr Pepper", "", "$2.99"],
+  ]},
+  { c: "Red Wines", note: "Glass | Bottle", img: "img/bar/red-wine.jpg", items: [
+    ["Louis M. Martini Cabernet Sauvignon", "", "A classic full-bodied red layered with rich notes of black cherry and warm vanilla.", "$11 | $29"],
+    ["Kim Crawford Pinot Noir", "", "A soft, approachable red with ripe cherry and plum tones; pairs effortlessly with spiced dishes.", "$9 | $27"],
+    ["Conundrum Red Blend", "", "A rich, smooth California blend showcasing an inviting aroma of dark berries, ripe plum, and subtle cocoa.", "$13 | $42"],
+    ["Deloach Cabernet Sauvignon", "", "Smooth and full-bodied with notes of ripe blackberry and subtle toasted oak, finishing with velvety tannins.", "$11 | $38"],
+    ["Meiomi Pinot Noir", "", "A fruit-forward red with balanced acidity, ideally suited for pairing with Indian cuisine.", "$9 | $25"],
+  ]},
+  { c: "White & Sparkling Wines", note: "Glass | Bottle", img: "img/bar/white-wine.jpg", items: [
+    ["Kim Crawford Sauvignon Blanc", "", "Crisp, vibrant, and aromatic with bright citrus and herb notes.", "$9 | $21"],
+    ["Kendall-Jackson Vintner's Reserve Chardonnay", "", "Rich and creamy white wine marked by hints of tropical fruit and soft vanilla oak.", "$11 | $29"],
+    ["Bogle Riesling", "", "Off-dry profile with vivid acidity and juicy stone fruit; crafted to complement fiery and spiced flavors.", "$9 | $24"],
+    ["La Marca Prosecco", "Sparkling", "Lively, effervescent Italian sparkling wine offering notes of crisp green apple, white peach, and fresh citrus.", "$10.50"],
+  ]},
+  { c: "Beers", note: "Domestic, imported and Indian", img: "img/bar/beer.jpg", items: [
+    ["Domestic & Imported", "Corona Extra, Modelo Especial, Budweiser, Miller Lite, Michelob Ultra", "", "$5.99"],
+    ["Taj Mahal", "Indian specialty beer, large", "", "$6.99 / $13.00"],
+    ["Kingfisher", "Indian specialty beer, large", "", "$6.99 / $13.00"],
+  ]},
+];
+
 const HOURS = { 0: [["11:00", "15:00"], ["17:00", "21:00"]], 1: [["11:30", "21:00"]], 2: [["11:30", "21:00"]], 3: [["11:30", "21:00"]],
   4: [["11:30", "21:00"]], 5: [["11:30", "21:30"]], 6: [["11:30", "21:30"]] };

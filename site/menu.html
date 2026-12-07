@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=78">
+<link rel="stylesheet" href="styles.css?v=82">
 <link rel="icon" href="img/crest.png">
 </head>
 <body>
@@ -60,12 +60,14 @@
   <div class="container mhero__in">
     <span class="eyebrow">Aamrai · The Menu</span>
     <h1 class="mhero__t">Every dish, <em>every price</em></h1>
-    <p class="mhero__p">Our dine-in menu, dish by dish: tandoor grills, Indo-Chinese, chaat, paneer specials, slow-cooked curries, dum biryani, fresh breads and sweets.</p>
+    <p class="mhero__p">Our dine-in menu, dish by dish: tandoor grills, Indo-Chinese, chaat, paneer specials, slow-cooked curries, dum biryani, fresh breads and sweets. And from the bar: house cocktails rooted in India, wine, beer, lassi and masala chai.</p>
     <div class="mhero__btns"><a class="btn btn-ink" href="https://www.aamraijackson.com/dashboard" target="_blank" rel="noopener">Order for pickup <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a><a class="btn btn-line" href="https://merge.digirestro.ai/trapi/widget/9?source=hungry" target="_blank" rel="noopener">Reserve a table <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div>
   </div>
 </section>
 <section class="sec sec--menu">
   <div class="container">
+    <div class="ctiles" id="tiles" role="group" aria-label="Choose a course"></div>
+    <div id="mlist"></div>
     <div class="mbar">
       <div class="mbar__chips" id="chips" role="group" aria-label="Menu courses"></div>
       <label class="mbar__search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg>
@@ -89,8 +91,8 @@
   <div class="container ft__legal"><span>© <span id="yr"></span> Aamrai Indian Kitchen &amp; Bar</span><span>Jackson, Tennessee</span></div>
 </footer>
 
-<script src="data.js?v=44"></script>
-<script src="app.js?v=78"></script>
+<script src="data.js?v=45"></script>
+<script src="app.js?v=82"></script>
 <script type="module">
   import Lenis from "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
