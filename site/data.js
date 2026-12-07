@@ -110,19 +110,8 @@ const MENU = [
 
 const TAGS = { V: "Vegetarian", D: "Dairy", DF: "Dairy free", G: "Gluten", GF: "Gluten free", N: "Nuts", NF: "Nut free" };
 
-// Dish photos shown in the menu drawer. Stock stand-ins until the client's own shoot; add "Dish name": "img/..." as photos arrive.
-const PHOTOS = {
-  "Vada Pav": "img/dishes/vada-pav.jpg",
-  "Veg Dragon Roll": "img/dishes/veg-dragon-roll.jpg",
-  "Aamrai Butter Chicken Masala": "img/3d/butter-masala.webp",
-  "Chicken Dum Biryani": "img/3d/biryani.webp",
-  "Dal Makhani": "img/3d/dal-makhani.webp",
-  "Samosa": "img/3d/samosa.webp",
-  "Plain Naan": "img/3d/naan.webp",
-  "Chicken Tikka Masala": "img/3d/tikka-masala.webp",
-};
+// Every dish has a photo at img/menu/<slug>.jpg. Stock (Pexels, free licence) except Vada Pav and Veg Dragon Roll, which are the kitchen's own.
+const dishImg = (n) => "img/menu/" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".jpg";
 
 const HOURS = { 0: [["11:00", "15:00"], ["17:00", "21:00"]], 1: [["11:30", "21:00"]], 2: [["11:30", "21:00"]], 3: [["11:30", "21:00"]],
   4: [["11:30", "21:00"]], 5: [["11:30", "21:30"]], 6: [["11:30", "21:30"]] };
-
-console.assert(Object.keys(PHOTOS).every((n) => MENU.some((s) => s.items.some((d) => d.n === n))), "every photo must match a menu dish");
