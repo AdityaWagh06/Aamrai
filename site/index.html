@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-poster.jpg">
-<link rel="stylesheet" href="styles.css?v=72">
+<link rel="stylesheet" href="styles.css?v=73">
 <link rel="icon" href="img/crest.png">
 <script type="application/ld+json">
 {
@@ -209,10 +209,16 @@
       <span class="rating__s"><span class="stars" aria-label="4.7 out of 5 stars">★★★★★</span><span>From 180 Google reviews</span></span>
       <a class="link" href="https://maps.google.com/?cid=14664800324958324052" target="_blank" rel="noopener">Read them all <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
     </div>
-    <div class="reviews">
-      <figure class="rv reveal"><blockquote>Food was beautifully plated and colorfully artistic.</blockquote><figcaption><b>Judith K.</b>Google review</figcaption></figure>
-      <figure class="rv reveal d1"><blockquote>Food was amazing, and the place is very cozy and welcoming!</blockquote><figcaption><b>Ven C.</b>Google review</figcaption></figure>
-      <figure class="rv reveal d2"><blockquote>We enjoyed the butter chicken and saffron chicken korma with garlic naan!</blockquote><figcaption><b>A Jackson guest</b>Google review</figcaption></figure>
+  </div>
+  <div class="reviews reveal" aria-label="Guest reviews">
+    <div class="reviews__track" id="rvTrack">
+      <figure class="rv"><span class="rv__mark" aria-hidden="true">“</span><blockquote>Food was beautifully plated and colorfully artistic.</blockquote><span class="rv__orn" aria-hidden="true"></span><figcaption><b>Judith K.</b><span class="stars">★★★★★</span>Google review</figcaption></figure>
+      <figure class="rv"><span class="rv__mark" aria-hidden="true">“</span><blockquote>Food was amazing, and the place is very cozy and welcoming!</blockquote><span class="rv__orn" aria-hidden="true"></span><figcaption><b>Ven C.</b><span class="stars">★★★★★</span>Google review</figcaption></figure>
+      <figure class="rv"><span class="rv__mark" aria-hidden="true">“</span><blockquote>We enjoyed the butter chicken and saffron chicken korma with garlic naan!</blockquote><span class="rv__orn" aria-hidden="true"></span><figcaption><b>A Jackson guest</b><span class="stars">★★★★★</span>Google review</figcaption></figure>
+      <!-- second set keeps the row full while it loops -->
+      <figure class="rv" aria-hidden="true"><span class="rv__mark">“</span><blockquote>Food was beautifully plated and colorfully artistic.</blockquote><span class="rv__orn"></span><figcaption><b>Judith K.</b><span class="stars">★★★★★</span>Google review</figcaption></figure>
+      <figure class="rv" aria-hidden="true"><span class="rv__mark">“</span><blockquote>Food was amazing, and the place is very cozy and welcoming!</blockquote><span class="rv__orn"></span><figcaption><b>Ven C.</b><span class="stars">★★★★★</span>Google review</figcaption></figure>
+      <figure class="rv" aria-hidden="true"><span class="rv__mark">“</span><blockquote>We enjoyed the butter chicken and saffron chicken korma with garlic naan!</blockquote><span class="rv__orn"></span><figcaption><b>A Jackson guest</b><span class="stars">★★★★★</span>Google review</figcaption></figure>
     </div>
   </div>
 </section>
@@ -246,7 +252,7 @@
 </footer>
 
 <script src="data.js?v=43"></script>
-<script src="app.js?v=70"></script>
+<script src="app.js?v=73"></script>
 <script type="module">
   import Lenis from "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

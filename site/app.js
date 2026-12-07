@@ -111,6 +111,16 @@
   const status = open ? `Open now · until ${fmt(open[1])}` : next ? `Closed now · opens at ${fmt(next[0])}` : `Closed now · opens ${DAYS[(day + 1) % 7]} ${fmt(HOURS[(day + 1) % 7][0][0])}`;
   $$(".status").forEach((p) => { p.textContent = status; p.classList.toggle("open", !!open); });
 
+  /* guest book: every 1.5 s the row slides one card left, then that card moves to the end (endless loop). Pauses on hover and in background tabs. */
+  const rv = $("#rvTrack");
+  if (!calm) setInterval(() => {
+    if (document.hidden || rv.matches(":hover")) return;
+    const first = rv.firstElementChild, step = first.offsetWidth + parseFloat(getComputedStyle(rv).columnGap);
+    rv.style.transition = "transform .9s cubic-bezier(.65,0,.35,1)";
+    rv.style.transform = `translate3d(${-step}px,0,0)`;
+    setTimeout(() => { rv.style.transition = "none"; rv.append(first); rv.style.transform = "none"; }, 950);
+  }, 1500);
+
   /* reveals */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   $$(".reveal").forEach((el) => io.observe(el));
