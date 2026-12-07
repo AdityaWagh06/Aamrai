@@ -71,8 +71,11 @@
   $$("a", nav).forEach((a) => a.addEventListener("click", () => setNav(false)));
 
   /* dish card, shared by the menu page and the home teaser */
+  const ORDER = "https://www.aamraijackson.com/dashboard";  // the restaurant's ordering app; it has no per-dish links
   const card = (d) => `<article class="dish"><div class="dish__ph"><img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async">${d.top ? '<span class="dish__fav">Most liked</span>' : ""}</div>
-    <div class="dish__top"><h4>${esc(d.n)}</h4><b>$${d.p}</b></div>${d.d ? `<p>${esc(d.d)}</p>` : ""}${d.t.length ? `<div class="dish__f">${d.t.map((t) => `<span class="tag" title="${TAGS[t] || t}">${t}</span>`).join("")}</div>` : ""}</article>`;
+    <div class="dish__top"><h4>${esc(d.n)}</h4><b>$${d.p}</b></div>${d.d ? `<p>${esc(d.d)}</p>` : ""}
+    <div class="dish__f"><span class="dish__tags">${d.t.map((t) => `<span class="tag" title="${TAGS[t] || t}">${t}</span>`).join("")}</span>
+    <a class="dish__order" href="${ORDER}" target="_blank" rel="noopener" aria-label="Order ${esc(d.n)} online">Order <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div></article>`;
   const dishes = MENU.flatMap((s) => s.items);
 
   /* home: a few plates, the rest on menu.html */
