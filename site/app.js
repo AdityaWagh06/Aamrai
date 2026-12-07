@@ -182,6 +182,32 @@
     setTimeout(() => { rv.style.transition = "none"; rv.append(first); rv.style.transform = "none"; }, 950);
   }, 1500);
 
+  /* guest clips on phones: an endless swipe row that opens on clip 1. A copy of the three clips sits on each side of the real
+     ones; when a swipe settles on a copy, the row jumps back by exactly one set, which shows the same picture, so it never ends. */
+  const grow = $(".guests__row");
+  if (grow) {
+    const real = [...grow.children];
+    const copies = () => real.map((f) => {
+      const c = f.cloneNode(true);
+      c.classList.add("gv--clone", "in"); c.classList.remove("gv--mid"); c.setAttribute("aria-hidden", "true");
+      c.querySelector("video").preload = "none"; c.querySelector("button").tabIndex = -1;
+      return c;
+    });
+    grow.prepend(...copies()); grow.append(...copies());
+    const phone = matchMedia("(max-width:640px)");
+    const setW = () => real[0].offsetLeft - grow.firstElementChild.offsetLeft;  // one set of three, gaps included
+    const home = () => { if (phone.matches) grow.scrollLeft = setW(); };
+    let t;
+    const wrap = () => {
+      if (!phone.matches) return;
+      const w = setW(), x = grow.scrollLeft;
+      if (x < w * 0.5) grow.scrollLeft = x + w; else if (x >= w * 1.5) grow.scrollLeft = x - w;
+    };
+    grow.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(wrap, 140); }, { passive: true });
+    phone.addEventListener("change", home); addEventListener("load", home); home();
+    console.assert(grow.children.length === real.length * 3, "guest row holds a copy on each side");
+  }
+
   /* guest clips: play only while on screen; the speaker button gives one clip sound (and mutes the others) */
   const gvs = $$(".gv video");
   const gio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
