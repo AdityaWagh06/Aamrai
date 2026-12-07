@@ -509,3 +509,7 @@ body:has(.hd.hide) .mbar{top:14px}
   .svcs__arrow:disabled{opacity:0;pointer-events:none}
 }
 @media (max-width:640px){.svc{flex-basis:66%}}
+
+/* hero reel: never show the browser's own play button (iPhone draws one when autoplay is refused); taps go to the page, which starts the reel */
+.hero__img{pointer-events:none}
+.hero__img video::-webkit-media-controls,.hero__img video::-webkit-media-controls-start-playback-button,.hero__img video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}

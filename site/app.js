@@ -25,10 +25,16 @@
   // The reel plays even with "reduce motion" on (the client wants the food moving); CSS drops the slow zoom for those visitors.
   vids.forEach((v) => { v.muted = v.defaultMuted = true; v.playsInline = true; v.loop = true; });  // loop: a clip never freezes on its last frame while the next one starts
   load(vids[0], 0); load(vids[1], 1);
-  const kick = () => { const v = vids[layer]; if (v.paused) v.play().catch(() => {}); };
+  // Autoplay can be refused (iPhone Low Power Mode, Android battery/data saver). Keep retrying until it plays: when the clip can play,
+  // when the tab comes back, and on any touch, click or key. Only touchend/click/keydown count as a gesture that unlocks video
+  // (touchstart, pointerdown and scroll do not), so listeners stay on until playback really starts.
+  const KICK = ["touchend", "click", "keydown", "scroll"];
+  const stopKick = () => KICK.forEach((e) => removeEventListener(e, kick));
+  const kick = () => { const v = vids[layer]; if (!v.paused) return stopKick(); v.play().then(stopKick, () => {}); };
+  KICK.forEach((e) => addEventListener(e, kick, { passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  vids.forEach((v) => v.addEventListener("canplay", kick));
   kick();
-  // autoplay refused (iPhone Low Power Mode, browser autoplay limits): start on the visitor's first touch, click, key or scroll
-  ["pointerdown", "touchstart", "keydown", "scroll"].forEach((e) => addEventListener(e, kick, { passive: true, once: true }));
   const cut = () => {
     const now = vids[layer], next = vids[1 - layer];
     if (document.hidden || now.paused) return setTimeout(cut, 500);
