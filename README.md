@@ -32,6 +32,15 @@ Real photos of Aamrai, taken from its Google Maps listing: the sign, the dining 
 3. For a photo of the chef, if he'd like one in Chapter two.
 
 
+`logo-dark.png` is the same logo with a dark wordmark, for the light header and footer.
+
+`img/svc/`: photos for the four service cards. `dine.jpg` is the real dining room. `bar.jpg`, `catering.jpg` and `buffet.jpg` are free Pexels stock photos; replace them with real ones under the same names.
+
+## Guest videos (`site/video/guest-1.mp4` … `guest-3.mp4`)
+The three arched frames under "Guests, at our table" (in The Room) play these files. For now they are copies of the hero food clips.
+To add the real customer clips, save each one over `guest-1.mp4`, `guest-2.mp4` and `guest-3.mp4`. Portrait (9:16) works best, and keep each clip under about 3 MB.
+Then change each guest's name and the "Coming soon" line in `site/index.html` (search for `Guest story`).
+
 Their current app also contains interior and bar photos (e.g. `home1.jpeg`, `ho65.jpg`). Those are **not** Aamrai's room, so I didn't use them.
 
 ## Questions to confirm with the owner
