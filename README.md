@@ -58,3 +58,5 @@ Their current app also contains interior and bar photos (e.g. `home1.jpeg`, `ho6
 - Spellings normalised: Lassoni Gobi → Lasooni Gobi, Panner → Paneer.
 - Gulab Jamun's tag is unclear on the printed menu; shown as D (dairy). Confirm.
 - Peshawari Naan has no dietary tag on the printed menu.
+
+`site/story.html` is the Our Story page: the letter (written in the chef's voice from facts we have; Akshay should read and approve the wording), the three cooking methods, a nine-stop regional journey through dishes on the menu, a Google map with hours, and a closing invitation.
