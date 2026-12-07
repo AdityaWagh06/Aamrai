@@ -204,6 +204,31 @@ a[href^="tel:"]{white-space:nowrap}
 .gtile figcaption{position:absolute;left:18px;bottom:16px;padding:7px 14px;background:rgba(252,250,246,.92);color:var(--ink);font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .g1{grid-column:span 7;grid-row:span 2}.g2{grid-column:span 5}.g3{grid-column:span 5}.g4{grid-column:span 12}
 
+/* guests in their own words: three portrait clips in arched frames, the middle one raised; muted loops, tap the speaker for sound */
+.guests{margin-top:clamp(90px,10vw,140px)}
+.guests__head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(48px,5vw,72px)}
+.guests__head .eyebrow::after{content:"";width:32px;height:1px;background:currentColor;opacity:.7}
+.guests__row{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;gap:clamp(20px,3vw,44px);align-items:start}
+.gv:nth-child(2){margin-top:-48px}
+.gv__frame{position:relative;aspect-ratio:9/16;padding:10px;border:1px solid rgba(156,118,51,.45);border-radius:999px 999px 6px 6px;background:var(--paper);
+  box-shadow:0 50px 70px -45px rgba(70,45,20,.55)}
+.gv__frame video{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 2px 2px;background:#1b120e;display:block}
+.gv__sound{position:absolute;right:22px;bottom:22px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(252,250,246,.9);color:var(--ink);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);transition:background .3s,color .3s}
+.gv__sound:hover{background:var(--ink);color:var(--bg)}
+.gv__sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gv__sound .on,.gv__sound[aria-pressed="true"] .off{display:none}
+.gv__sound[aria-pressed="true"] .on{display:inline}
+.gv figcaption{display:grid;justify-items:center;gap:6px;margin-top:22px;text-align:center;font-size:12.5px;color:var(--dim)}
+.gv figcaption span{font:400 italic 15px/1 var(--serif);color:var(--gold)}
+.gv figcaption b{font:400 24px/1.1 var(--serif);color:var(--ink)}
+@media (max-width:640px){
+  .guests__row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .guests__row::-webkit-scrollbar{display:none}
+  .gv{flex:0 0 70%;scroll-snap-align:start}
+  .gv:nth-child(2){margin-top:0}
+}
+
 /* guest book: a clear rating, then a row of arched (jharokha) paper cards that steps one card left every 1.5 s */
 .rating{display:flex;align-items:center;justify-content:center;gap:28px;margin:-20px 0 64px;flex-wrap:wrap}
 .rating__n{font:500 clamp(68px,6.4vw,92px)/1 var(--sans);letter-spacing:-.04em;color:var(--ink)}

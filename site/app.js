@@ -121,6 +121,17 @@
     setTimeout(() => { rv.style.transition = "none"; rv.append(first); rv.style.transform = "none"; }, 950);
   }, 1500);
 
+  /* guest clips: play only while on screen; the speaker button gives one clip sound (and mutes the others) */
+  const gvs = $$(".gv video");
+  const gio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+  gvs.forEach((v) => gio.observe(v));
+  $$(".gv__sound").forEach((btn) => btn.addEventListener("click", () => {
+    const v = btn.parentElement.querySelector("video"), on = v.muted;
+    gvs.forEach((o) => { o.muted = true; o.parentElement.querySelector(".gv__sound").setAttribute("aria-pressed", "false"); });
+    v.muted = !on; btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Mute" : "Play with sound");
+    if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+  }));
+
   /* reveals */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   $$(".reveal").forEach((el) => io.observe(el));
