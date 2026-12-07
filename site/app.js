@@ -153,6 +153,19 @@
   const status = open ? `Open now · until ${fmt(open[1])}` : next ? `Closed now · opens at ${fmt(next[0])}` : `Closed now · opens ${DAYS[(day + 1) % 7]} ${fmt(HOURS[(day + 1) % 7][0][0])}`;
   $$(".status").forEach((p) => { p.textContent = status; p.classList.toggle("open", !!open); });
 
+  /* experiences row (tablets/phones): arrows scroll one card; hidden at either end */
+  const row = $(".svcs__row");
+  if (row) {
+    const wrap = row.parentElement, prev = $(".svcs__arrow--prev"), next = $(".svcs__arrow--next");
+    const sync = () => {
+      const ph = $(".svc__ph", row); wrap.style.setProperty("--mid", ph.offsetTop + ph.offsetHeight / 2 + "px");  // centre arrows on the photos
+      prev.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+    };
+    const step = (d) => row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 16), behavior: calm ? "auto" : "smooth" });
+    prev.addEventListener("click", () => step(-1)); next.addEventListener("click", () => step(1));
+    row.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
+  }
+
   /* guest book: every 1.5 s the row slides one card left, then that card moves to the end (endless loop). Pauses on hover and in background tabs. */
   const rv = $("#rvTrack");
   if (rv && !calm) setInterval(() => {

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-poster.jpg">
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=87">
 <link rel="icon" href="img/crest.png">
 <script type="application/ld+json">
 {
@@ -102,6 +102,9 @@
       <span class="eyebrow">The Aamrai Experience</span>
       <h2 class="h2">Four ways to <em>gather</em> with us</h2>
     </header>
+    <div class="svcs__wrap">
+    <button class="svcs__arrow svcs__arrow--prev" type="button" aria-label="Previous experience" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="svcs__arrow svcs__arrow--next" type="button" aria-label="Next experience"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
     <div class="svcs__row">
       <article class="svc reveal">
         <div class="svc__ph"><img src="img/svc/dine.jpg" alt="" loading="lazy"></div>
@@ -131,6 +134,7 @@
         <p>Chaat, tandoori starters, curries, biryani, naan and sweets. $16.99 adults, $9.99 kids.</p>
         <a class="link" href="#visit">Plan your Sunday <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
       </article>
+    </div>
     </div>
   </div>
 </section>
@@ -235,7 +239,7 @@
 </footer>
 
 <script src="data.js?v=45"></script>
-<script src="app.js?v=83"></script>
+<script src="app.js?v=87"></script>
 <script type="module">
   import Lenis from "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -324,7 +324,7 @@ body:has(.hd.hide) .mbar{top:14px}
   .svcs__row{grid-template-columns:repeat(2,1fr);row-gap:56px}
 }
 @media (max-width:900px){
-  .hero{height:88svh;min-height:560px}
+  .hero{height:100vh;height:100svh;min-height:0}  /* exactly one phone screen, browser bars included */
   .hero__in.container{padding:0 20px 44px}
   .hero__kicker{letter-spacing:.24em;gap:12px}.hero__kicker::before{width:28px}
   .container{width:calc(100% - 40px)}
@@ -350,10 +350,8 @@ body:has(.hd.hide) .mbar{top:14px}
 }
 @media (max-width:640px){
   /* services become a swipeable row so the section stays short */
-  .svcs__row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;margin:0 -20px;padding:0 20px}
-  .svcs__row::-webkit-scrollbar{display:none}
-  .svc{flex:0 0 78%;scroll-snap-align:start}
-  .svc__ph{aspect-ratio:4/5}
+  .svc{flex-basis:64%}
+  .svc h3{font-size:24px}.svc p{font-size:13.5px;margin:8px 0 16px}.svc__no{margin-top:18px}
   .rv{--w:78vw;min-height:400px;padding:84px 26px 32px}
   .reviews__track{gap:16px;padding-left:20px}
   .reviews{-webkit-mask-image:none;mask-image:none}
@@ -494,3 +492,20 @@ body:has(.hd.hide) .mbar{top:14px}
   .stop{grid-template-columns:84px 1fr;gap:16px;padding-top:20px}
   .stop h3{font-size:22px}
 }
+
+/* experiences: a swipeable row with floating arrows on tablets and phones (only the row scrolls, never the page) */
+.svcs__wrap{position:relative}
+.svcs__arrow{display:none}
+@media (max-width:900px){
+  .svcs__row{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;margin:0 -20px;padding:0 20px;row-gap:0}
+  .svcs__row::-webkit-scrollbar{display:none}
+  .svc{flex:0 0 40%;scroll-snap-align:start}
+  .svc__ph{aspect-ratio:4/5;border-radius:12px}
+  .svcs__arrow{position:absolute;z-index:2;top:var(--mid,38%);display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border-radius:50%;
+    background:rgba(252,250,246,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(34,23,19,.16),inset 0 0 0 1px rgba(156,118,51,.35);color:var(--ink);transition:opacity .35s,transform .35s var(--ease)}
+  .svcs__arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+  .svcs__arrow--prev{left:-8px}.svcs__arrow--next{right:-8px}
+  .svcs__arrow:active{transform:scale(.92)}
+  .svcs__arrow:disabled{opacity:0;pointer-events:none}
+}
+@media (max-width:640px){.svc{flex-basis:66%}}
