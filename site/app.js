@@ -1,4 +1,4 @@
-/* Aamrai: page behaviour. Needs data.js (MENU, TAGS, HOURS). */
+/* Aamrai: page behaviour for index.html and menu.html. Needs data.js (MENU, TAGS, HOURS, dishImg). */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,6 +19,7 @@
     ["video/hero-4.mp4", "video/hero-4-sm.mp4", 0],  // cream over lentil curry
   ];
   const SHOT = 3.5, vids = $$("#heroReel video"), small = innerWidth < 900;
+  if (vids.length) {
   const load = (v, i) => { const [hd, sd, t0, focus] = REEL[i]; v.style.objectPosition = focus || ""; v.src = (small ? sd : hd) + (t0 ? "#t=" + t0 : ""); v.load(); };
   let shot = 0, layer = 0;  // layer: which <video> is showing; kept apart from shot so an odd number of clips still alternates
   // The reel plays even with "reduce motion" on (the client wants the food moving); CSS drops the slow zoom for those visitors.
@@ -45,13 +46,15 @@
       .catch(() => setTimeout(cut, 1000));
   };
   setTimeout(cut, SHOT * 1000);
+  }
 
-  /* header */
-  const hd = $("#hd");
+  /* header (pages without a hero keep the solid bar) */
+  const hd = $("#hd"), solid = !vids.length;
   let lastY = 0;
+  hd.classList.toggle("scrolled", solid);
   addEventListener("scroll", () => {
     const y = scrollY;
-    hd.classList.toggle("scrolled", y > 40);
+    hd.classList.toggle("scrolled", solid || y > 40);
     hd.classList.toggle("hide", y > 500 && y > lastY && !document.body.classList.contains("nav-open"));
     lastY = y;
   }, { passive: true });
@@ -67,7 +70,20 @@
   navBtn.addEventListener("click", () => setNav(nav.hidden));
   $$("a", nav).forEach((a) => a.addEventListener("click", () => setNav(false)));
 
-  /* menu: chips + search over the whole printed menu (ordering-platform browse) */
+  /* dish card, shared by the menu page and the home teaser */
+  const card = (d) => `<article class="dish"><div class="dish__ph"><img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async">${d.top ? '<span class="dish__fav">Most liked</span>' : ""}</div>
+    <div class="dish__top"><h4>${esc(d.n)}</h4><b>$${d.p}</b></div>${d.d ? `<p>${esc(d.d)}</p>` : ""}${d.t.length ? `<div class="dish__f">${d.t.map((t) => `<span class="tag" title="${TAGS[t] || t}">${t}</span>`).join("")}</div>` : ""}</article>`;
+  const dishes = MENU.flatMap((s) => s.items);
+
+  /* home: a few plates, the rest on menu.html */
+  const TEASER = ["Aamrai Butter Chicken Masala", "Chicken Dum Biryani", "Saffron Korma", "Tandoori Platter", "Paneer Tikka Masala", "Garlic Naan"];
+  if ($("#teaser")) {
+    $("#teaser").innerHTML = TEASER.map((n) => dishes.find((d) => d.n === n)).map(card).join("");
+    console.assert($$("#teaser .dish").length === TEASER.length, "every teaser dish must be on the menu");
+  }
+
+  /* menu page: course chips + search over the whole printed menu */
+  if ($("#mgrid")) {
   const COURSES = [
     ["Starters & Chaat", ["Appetizer · Veg", "Appetizer · Non-Veg", "Soup", "Chaat Snack Corner"]],
     ["Grills & Tandoor", ["Tandoori · Veg", "Tandoori · Non-Veg"]],
@@ -78,19 +94,17 @@
   ];
   const used = COURSES.flatMap((c) => c[1]);
   console.assert(used.length === MENU.length && MENU.every((s) => used.includes(s.c)), "courses must cover every menu section exactly once");
-  const total = MENU.reduce((a, s) => a + s.items.length, 0);
-  $("#legend").textContent = Object.entries(TAGS).map(([k, v]) => `${k} ${v}`).join(" · ") + ". A gratuity is added for parties of 6 or more.";
-  let course = 0, q = "";
-  $("#chips").innerHTML = ["All", ...COURSES.map((c) => c[0])].map((n, i) => `<button class="chip" data-i="${i - 1}" aria-pressed="${i === 1}">${esc(n)}</button>`).join("");
-  const menuRow = (d) => `<article class="mrow"><div class="mrow__top"><h4>${esc(d.n)}${d.top ? '<span class="fav">Most liked</span>' : ""}</h4><i aria-hidden="true"></i><b>$${d.p}</b></div>
-    ${d.d ? `<p>${esc(d.d)}</p>` : ""}${d.t.length ? `<div class="mrow__f">${d.t.map((t) => `<span class="tag" title="${TAGS[t] || t}">${t}</span>`).join("")}</div>` : ""}</article>`;
+  const total = dishes.length;
+  $("#legend").textContent = Object.entries(TAGS).map(([k, v]) => `${k} ${v}`).join(" · ") + ". A gratuity is added for parties of 6 or more. Photos show the style of each dish; plating may differ.";
+  let course = -1, q = "";
+  $("#chips").innerHTML = ["All", ...COURSES.map((c) => c[0])].map((n, i) => `<button class="chip" data-i="${i - 1}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
   const renderMenu = () => {
     const words = q.toLowerCase().trim();
     const secs = (course < 0 || words ? MENU : MENU.filter((s) => COURSES[course][1].includes(s.c)))
       .map((s) => ({ c: s.c, items: s.items.filter((d) => !words || (d.n + " " + d.d + " " + s.c).toLowerCase().includes(words)) })).filter((s) => s.items.length);
     const n = secs.reduce((a, s) => a + s.items.length, 0);
     $("#mcount").textContent = words ? `${n} of ${total} dishes match “${q.trim()}”` : `${n} dishes`;
-    $("#mgrid").innerHTML = n ? secs.map((s) => `<h3 class="mgrid__h">${esc(s.c)}</h3>${s.items.map(menuRow).join("")}`).join("")
+    $("#mgrid").innerHTML = n ? secs.map((s) => `<h3 class="mgrid__h">${esc(s.c)}<small>${s.items.length} ${s.items.length > 1 ? "dishes" : "dish"}</small></h3>${s.items.map(card).join("")}`).join("")
       : `<p class="mgrid__none">Nothing on the menu matches that. Try “paneer”, “biryani” or “naan”.</p>`;
   };
   $("#chips").addEventListener("click", (e) => {
@@ -98,9 +112,12 @@
     course = +b.dataset.i; q = ""; $("#msearch").value = ""; $("#chips").classList.remove("off");
     $$(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
     renderMenu();
+    const top = $(".mbar").getBoundingClientRect().top + scrollY - 90;  // back to the top of the list
+    if (scrollY > top) window.lenis ? window.lenis.scrollTo(top) : scrollTo({ top, behavior: "smooth" });
   });
   $("#msearch").addEventListener("input", (e) => { q = e.target.value; $("#chips").classList.toggle("off", !!q.trim()); renderMenu(); });
   renderMenu();
+  }
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !nav.hidden) setNav(false); });
 
   /* hours + live status (restaurant time) */
@@ -121,7 +138,7 @@
 
   /* guest book: every 1.5 s the row slides one card left, then that card moves to the end (endless loop). Pauses on hover and in background tabs. */
   const rv = $("#rvTrack");
-  if (!calm) setInterval(() => {
+  if (rv && !calm) setInterval(() => {
     if (document.hidden || rv.matches(":hover")) return;
     const first = rv.firstElementChild, step = first.offsetWidth + parseFloat(getComputedStyle(rv).columnGap);
     rv.style.transition = "transform .9s cubic-bezier(.65,0,.35,1)";

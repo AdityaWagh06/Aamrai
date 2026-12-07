@@ -36,6 +36,8 @@ Real photos of Aamrai, taken from its Google Maps listing: the sign, the dining 
 
 `img/svc/`: photos for the four service cards. `dine.jpg` is the real dining room. `bar.jpg`, `catering.jpg` and `buffet.jpg` are free Pexels stock photos; replace them with real ones under the same names.
 
+`site/menu.html` is the full menu page (every dish from `data.js`, with course filters and search); the home page shows six of them (`TEASER` in `app.js`). Dish photos live in `img/menu/<dish-slug>.jpg`: free Pexels stock except `vada-pav.jpg` and `veg-dragon-roll.jpg`. To use a real photo, save it under the same file name.
+
 ## Guest videos (`site/video/guest-1.mp4` … `guest-3.mp4`)
 The three arched frames under "Guests, at our table" (in The Room) play these files. For now they are copies of the hero food clips.
 To add the real customer clips, save each one over `guest-1.mp4`, `guest-2.mp4` and `guest-3.mp4`. Portrait (9:16) works best, and keep each clip under about 3 MB.
