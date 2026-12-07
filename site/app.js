@@ -21,22 +21,30 @@
   const SHOT = 3.5, vids = $$("#heroReel video"), small = innerWidth < 900;
   const load = (v, i) => { const [hd, sd, t0, focus] = REEL[i]; v.style.objectPosition = focus || ""; v.src = (small ? sd : hd) + (t0 ? "#t=" + t0 : ""); v.load(); };
   let shot = 0, layer = 0;  // layer: which <video> is showing; kept apart from shot so an odd number of clips still alternates
-  load(vids[0], 0);
-  if (calm) vids[0].removeAttribute("src");  // reduced motion: the poster photo only
-  else {
-    vids[0].play().catch(() => {});
-    load(vids[1], 1);
-    const cut = () => {
-      const now = vids[layer], next = vids[1 - layer];
-      if (document.hidden || next.readyState < 3) return setTimeout(cut, 200);  // never cut to a black, still-loading clip
-      next.play().catch(() => {});
+  // The reel plays even with "reduce motion" on (the client wants the food moving); CSS drops the slow zoom for those visitors.
+  vids.forEach((v) => { v.muted = v.defaultMuted = true; v.playsInline = true; v.loop = true; });  // loop: a clip never freezes on its last frame while the next one starts
+  load(vids[0], 0); load(vids[1], 1);
+  const kick = () => { const v = vids[layer]; if (v.paused) v.play().catch(() => {}); };
+  kick();
+  // autoplay refused (iPhone Low Power Mode, browser autoplay limits): start on the visitor's first touch, click, key or scroll
+  ["pointerdown", "touchstart", "keydown", "scroll"].forEach((e) => addEventListener(e, kick, { passive: true, once: true }));
+  const cut = () => {
+    const now = vids[layer], next = vids[1 - layer];
+    if (document.hidden || now.paused) return setTimeout(cut, 500);
+    // iPhone Safari never buffers a paused video, so start the next clip (still invisible) and cross-fade once it is really playing
+    let done = false;
+    const swap = () => {
+      if (done) return; done = true;
       next.classList.add("on"); now.classList.remove("on");
       shot = (shot + 1) % REEL.length; layer = 1 - layer;
       setTimeout(() => { now.pause(); load(now, (shot + 1) % REEL.length); }, 800);  // after the fade, queue the shot after next
       setTimeout(cut, SHOT * 1000);
     };
-    setTimeout(cut, SHOT * 1000);
-  }
+    next.currentTime = 0;
+    next.play().then(() => (next.readyState >= 3 ? swap() : next.addEventListener("playing", swap, { once: true })))
+      .catch(() => setTimeout(cut, 1000));
+  };
+  setTimeout(cut, SHOT * 1000);
 
   /* header */
   const hd = $("#hd");

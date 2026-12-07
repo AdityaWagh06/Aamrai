@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-poster.jpg">
-<link rel="stylesheet" href="styles.css?v=74">
+<link rel="stylesheet" href="styles.css?v=75">
 <link rel="icon" href="img/crest.png">
 <script type="application/ld+json">
 {
@@ -83,8 +83,8 @@
 
 <section class="hero" id="top">
   <div class="hero__img" id="heroReel" aria-hidden="true">
-    <video class="on" muted playsinline preload="auto" poster="img/hero-poster.jpg"></video>
-    <video muted playsinline preload="auto"></video>
+    <video class="on" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg"></video>
+    <video muted loop playsinline preload="auto"></video>
   </div>
   <div class="hero__in container">
     <p class="hero__kicker">Indian Kitchen &amp; Bar in Jackson, Tennessee</p>
@@ -272,7 +272,7 @@
 </footer>
 
 <script src="data.js?v=43"></script>
-<script src="app.js?v=74"></script>
+<script src="app.js?v=75"></script>
 <script type="module">
   import Lenis from "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
