@@ -547,3 +547,4 @@ body:has(.hd.hide) .mbar{top:14px}
 .numbers{padding:clamp(64px,7vw,96px) 0}
 @media (max-width:900px){.shero{padding-bottom:64px}}
 @media (max-width:640px){.meaning,.fires,.journey,.findus,.sinvite,.letter-sec{padding:72px 0}.numbers{padding:56px 0}.shero{padding-bottom:56px}}
+.letter .letter__quote{margin:28px auto;font:400 italic clamp(24px,2.4vw,30px)/1.35 var(--serif);color:#7a1a22;text-wrap:balance}  /* the one line to remember, in seal red */
