@@ -125,9 +125,16 @@ a[href^="tel:"]{white-space:nowrap}
 
 /* services: four tall photographs, numbered, with one line and a link each */
 .svcs__row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,36px)}
-.svc__ph{aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:var(--sand)}
-.svc__ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.svc:hover .svc__ph img{transform:scale(1.035)}
+/* each photo sits in a Mughal arch window (the pointed ogee arch of the Red Fort gateways), ringed by a thin gold arch with a finial at the tip */
+.svc__ph{position:relative;aspect-ratio:3/4;padding:12px;margin-top:14px}
+.svc__win{width:100%;height:100%;overflow:hidden;background:var(--sand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0%20400V150C0%2095%2040%2070%2095%2052C125%2042%20142%2022%20150%200C158%2022%20175%2042%20205%2052C260%2070%20300%2095%20300%20150V400Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0%20400V150C0%2095%2040%2070%2095%2052C125%2042%20142%2022%20150%200C158%2022%20175%2042%20205%2052C260%2070%20300%2095%20300%20150V400Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.svc__frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.svc__frame path{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.75}
+.svc__frame--in{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}.svc__frame--in path{opacity:.4}
+.svc__finial{position:absolute;left:50%;top:-14px;width:9px;height:9px;margin-left:-4.5px;background:var(--gold);transform:rotate(45deg)}
+.svc__finial::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:var(--sand)}
+.svc__win img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.svc:hover .svc__win img{transform:scale(1.035)}
 .svc__no{display:block;margin-top:26px;font:400 italic 15px/1 var(--serif);color:var(--gold)}
 .svc h3{margin-top:10px;font:400 clamp(26px,2.2vw,32px)/1.1 var(--serif);letter-spacing:-.01em}
 .svc p{margin:12px 0 22px;font-size:14.5px;line-height:1.65;color:var(--ink2);max-width:32ch}
@@ -500,7 +507,7 @@ body:has(.hd.hide) .mbar{top:14px}
   .svcs__row{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;margin:0 -20px;padding:0 20px;row-gap:0}
   .svcs__row::-webkit-scrollbar{display:none}
   .svc{flex:0 0 40%;scroll-snap-align:start}
-  .svc__ph{aspect-ratio:4/5;border-radius:12px}
+  .svc__ph{aspect-ratio:4/5;padding:10px}
   .svcs__arrow{position:absolute;z-index:2;top:var(--mid,38%);display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border-radius:50%;
     background:rgba(252,250,246,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(34,23,19,.16),inset 0 0 0 1px rgba(156,118,51,.35);color:var(--ink);transition:opacity .35s,transform .35s var(--ease)}
   .svcs__arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
