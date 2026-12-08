@@ -173,6 +173,66 @@
     row.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   }
 
+  /* experiences: royal mandalas (drawn in on view), incense smoke out of the photos, glare tilt on hover */
+  const svcs = $("#services");
+  if (svcs) {
+    const royal = $(".svcs__royal", svcs), fx = $(".svcs__fx", svcs), wins = $$(".svc__win", svcs);
+    // mandala: rings of petals, scallops and dots, all in one gold line; each ring draws in a beat after the last
+    const P = (d, k) => `<path class="ln" pathLength="1" style="--d:${k * .35}s" d="${d}"/>`;
+    const ring = (n, f) => Array.from({ length: n }, (_, i) => f((i * 2 * Math.PI) / n)).join("");
+    const pt = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+    const petal = (r1, r2, w, a) => { const m = (r1 + r2) / 2, s = Math.atan2(w, m); return `M${pt(r1, a)}Q${pt(Math.hypot(m, w), a + s)} ${pt(r2, a)}Q${pt(Math.hypot(m, w), a - s)} ${pt(r1, a)}`; };
+    const circ = (r, k) => `<circle class="ln" pathLength="1" style="--d:${k * .35}s" r="${r}"/>`;
+    const mandala = () => `<svg viewBox="-500 -500 1000 1000">${circ(36, 0)}${circ(52, 0)}
+      ${P(ring(12, (a) => petal(56, 150, 26, a)), 1)}${P(ring(12, (a) => petal(70, 128, 11, a)), 1)}${circ(160, 2)}
+      ${P(ring(24, (a) => petal(166, 290, 30, a + Math.PI / 24)), 3)}${P(ring(24, (a) => petal(186, 262, 12, a + Math.PI / 24)), 3)}${circ(300, 4)}${circ(312, 4)}
+      ${P(ring(48, (a) => `M${pt(312, a)}A17 17 0 0 1 ${pt(312, a + Math.PI / 24)}`), 5)}
+      ${P(ring(16, (a) => petal(340, 470, 48, a)), 6)}${P(ring(16, (a) => petal(356, 440, 20, a)), 6)}${circ(480, 7)}
+      ${ring(64, (a) => `<circle class="dot" style="--d:2.6s" r="2.6" cx="${(492 * Math.cos(a)).toFixed(1)}" cy="${(492 * Math.sin(a)).toFixed(1)}"/>`)}</svg>`;
+    royal.innerHTML = mandala() + mandala();
+    let live = false;
+    new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live) royal.classList.add("in"); if (live && run) requestAnimationFrame(run.tick); }, { threshold: .08 }).observe(svcs);
+
+    // smoke: two incense threads rise from the foot of every photo, curl, widen and fade; white over the photo, warm grey once they leave it.
+    // Each puff's sideways curl depends on its age and birth time, so neighbouring puffs line up into one winding ribbon.
+    const g = fx.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const puff = (rgb) => { const s = document.createElement("canvas"), x = s.getContext("2d"); s.width = s.height = 128;
+      for (let i = 0; i < 22; i++) { const r = 16 + Math.random() * 30, cx = 64 + (Math.random() - .5) * 46, cy = 64 + (Math.random() - .5) * 46,
+        gr = x.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, `rgba(${rgb},.09)`); gr.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }
+      return s; };
+    const WHITE = puff("255,252,246"), GREY = puff("112,92,70");
+    const ps = []; let W = 0, H = 0, last = 0, now = 0, run = null;
+    const size = () => { W = svcs.offsetWidth; H = svcs.offsetHeight; fx.width = W * dpr; fx.height = H * dpr; };
+    if (!calm) {
+      size(); addEventListener("resize", size);
+      run = { tick(t) {
+        if (!live) { last = 0; return; }
+        const dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t; now += dt;
+        const top = svcs.getBoundingClientRect(), rs = wins.map((w) => { const r = w.getBoundingClientRect(); return { x: r.left - top.left, y: r.top - top.top, w: r.width, h: r.height }; })
+          .filter((r) => r.x + r.w > 0 && r.x < W);
+        rs.forEach((r, n) => [.3, .7].forEach((fx_, e) => { if (Math.random() < dt * 12) ps.push({ ex: r.x + r.w * fx_, y: r.y + r.h * .96, born: now, ph: n * 2.1 + e * 3.3,
+          dir: e ? -1 : 1, vy: -(40 + Math.random() * 10), s: r.w * .06, gs: r.w * (.11 + Math.random() * .05), t: 0, life: 6 + Math.random() * 1.5, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .6 }); }));
+        for (let i = ps.length - 1; i >= 0; i--) { const p = ps[i]; p.t += dt; if (p.t > p.life) { ps.splice(i, 1); continue; }
+          p.y += p.vy * dt; p.s += p.gs * dt; p.rot += p.vr * dt;
+          p.x = p.ex + p.dir * (5 + p.t * 11) * Math.sin(p.t * 1.25 - p.born * .45 + p.ph) + p.t * p.t * 1.6 * p.dir; }
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+        const draw = (img, k) => ps.forEach((p) => { const u = p.t / p.life; g.globalAlpha = Math.min(1, u * 6) * Math.pow(1 - u, 1.3) * k;
+          g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.drawImage(img, -p.s / 2, -p.s / 2, p.s, p.s); g.restore(); });
+        g.save(); g.beginPath(); g.rect(0, 0, W, H); rs.forEach((r) => g.rect(r.x, r.y, r.w, r.h)); g.clip("evenodd"); draw(GREY, .38); g.restore();
+        g.save(); g.beginPath(); rs.forEach((r) => g.rect(r.x, r.y, r.w, r.h)); g.clip(); draw(WHITE, .5); g.restore();
+        requestAnimationFrame(run.tick);
+      } };
+    }
+
+    // glare tilt: mouse/trackpad only
+    if (!calm && matchMedia("(hover:hover) and (pointer:fine)").matches) $$(".svc__ph", svcs).forEach((ph) => {
+      ph.addEventListener("pointermove", (e) => { const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        ph.classList.add("tilt"); ph.style.setProperty("--ry", (x - .5) * 10 + "deg"); ph.style.setProperty("--rx", (.5 - y) * 8 + "deg");
+        ph.style.setProperty("--gx", x * 100 + "%"); ph.style.setProperty("--gy", y * 100 + "%"); });
+      ph.addEventListener("pointerleave", () => { ph.classList.remove("tilt"); ph.style.setProperty("--rx", "0deg"); ph.style.setProperty("--ry", "0deg"); });
+    });
+  }
+
   /* guest book: every 1.5 s the row slides one card left, then that card moves to the end (endless loop). Pauses on hover and in background tabs. */
   const rv = $("#rvTrack");
   if (rv && !calm) setInterval(() => {
