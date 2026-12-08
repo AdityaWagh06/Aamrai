@@ -523,10 +523,13 @@ body:has(.hd.hide) .mbar{top:14px}
 .mgrid--teaser+.mfoot{margin-top:44px}
 
 
-/* experiences: royal wallpaper, after Jamavar (Michelin, London): an ivory ground with a tone-on-tone embossed damask
-   (our own ogee-and-lotus drawing, img/svc/damask.svg). Low relief and no motion, so the text on it reads cleanly.
-   Photos keep the thin gold frame and tilt with a soft glare under the mouse. */
-#services{background:#efe7da url("img/svc/damask.svg") center top/160px 240px}
+/* experiences: plain sand, framed like a printed menu card: a thin gold double rule inset from the edges with a small
+   gold diamond at each corner, the same language as the photo frames. Nothing sits behind the text. Photos tilt with a soft glare. */
+#services{position:relative;background:#efe7da}
+#services::before,#services::after{content:"";position:absolute;inset:22px;pointer-events:none}
+#services::before{border:1px solid rgba(156,118,51,.45);box-shadow:inset 0 0 0 4px #efe7da,inset 0 0 0 5px rgba(156,118,51,.25)}
+#services::after{inset:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") left top/11px 11px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") right top/11px 11px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") left bottom/11px 11px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") right bottom/11px 11px no-repeat}
+@media (max-width:640px){#services::before,#services::after{display:none}}  /* the swipe row runs edge to edge on phones */
 .svc__ph{background:#f8f3ea}
 .svc__ph{transition:transform .5s var(--ease);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .svc__ph.tilt{transition:transform .12s linear}
