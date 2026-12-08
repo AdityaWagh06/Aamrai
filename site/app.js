@@ -18,7 +18,7 @@
     ["video/hero-3.mp4", "video/hero-3-sm.mp4", 0],  // curry bowl, garnish falling
     ["video/hero-4.mp4", "video/hero-4-sm.mp4", 0],  // cream over lentil curry
   ];
-  const SHOT = 3.5, FIRST = 1.5, vids = $$("#heroReel video"), small = innerWidth < 900;
+  const SHOT = 2.5, FIRST = 1.5, vids = $$("#heroReel video"), small = innerWidth < 900;
   if (vids.length) {
   const load = (v, i) => { const [hd, sd, t0, focus] = REEL[i]; v.style.objectPosition = focus || ""; v.src = (small ? sd : hd) + (t0 ? "#t=" + t0 : ""); v.load(); };
   let shot = 0, layer = 0;  // layer: which <video> is showing; kept apart from shot so an odd number of clips still alternates
