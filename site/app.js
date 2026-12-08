@@ -85,7 +85,7 @@
   const dishes = MENU.flatMap((s) => s.items);
 
   /* home: a few plates, the rest on menu.html */
-  const TEASER = ["Aamrai Butter Chicken Masala", "Chicken Dum Biryani", "Saffron Korma", "Tandoori Platter", "Paneer Tikka Masala", "Garlic Naan"];
+  const TEASER = ["Saffron Korma", "Tandoori Platter", "Paneer Tikka Masala", "Garlic Naan"];
   if ($("#teaser")) {
     $("#teaser").innerHTML = TEASER.map((n) => dishes.find((d) => d.n === n)).map(card).join("");
     console.assert($$("#teaser .dish").length === TEASER.length, "every teaser dish must be on the menu");
