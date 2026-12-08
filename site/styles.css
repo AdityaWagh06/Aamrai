@@ -538,4 +538,4 @@ body:has(.hd.hide) .mbar{top:14px}
 .svc__ph.tilt::after{opacity:1}
 @media (max-width:900px){.svc__ph::after{inset:10px}}
 
-.hero__kicker::before,#services .eyebrow::before{display:none}  /* no dash before the hero line or the experiences label */
+.hero__kicker::before,.eyebrow::before,.eyebrow::after{display:none}  /* no dashes beside the small gold labels, anywhere */
