@@ -537,3 +537,5 @@ body:has(.hd.hide) .mbar{top:14px}
   background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.9),rgba(255,255,255,0) 50%)}
 .svc__ph.tilt::after{opacity:1}
 @media (max-width:900px){.svc__ph::after{inset:10px}}
+
+.hero__kicker::before,#services .eyebrow::before{display:none}  /* no dash before the hero line or the experiences label */
