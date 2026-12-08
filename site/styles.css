@@ -523,25 +523,14 @@ body:has(.hd.hide) .mbar{top:14px}
 .mgrid--teaser+.mfoot{margin-top:44px}
 
 
-/* experiences, royal + smoke: two gold mandalas draw themselves in and turn very slowly behind the section;
-   incense smoke (canvas, app.js) rises out of every photo; photos breathe slowly and tilt with a glare under the pointer */
-.svcs__royal{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.svcs__royal svg{position:absolute;width:min(78vw,980px);aspect-ratio:1;fill:none;stroke:var(--gold);stroke-width:1;opacity:.42;animation:mspin 240s linear infinite}
-.svcs__royal svg:first-child{left:0;top:0;translate:-50% -28%}
-.svcs__royal svg:last-child{right:0;bottom:0;translate:50% 34%;animation-direction:reverse;animation-duration:300s}
-.svcs__royal .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s cubic-bezier(.4,0,.2,1) var(--d,0s)}
-.svcs__royal.in .ln{stroke-dashoffset:0}
-.svcs__royal .dot{fill:var(--gold);stroke:none;opacity:0;transition:opacity 1.2s ease var(--d,0s)}
-.svcs__royal.in .dot{opacity:1}
-@keyframes mspin{to{rotate:360deg}}
-.svcs__fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.svc__win img{animation:breathe 18s ease-in-out infinite alternate}
-.svc:nth-child(2) .svc__win img{animation-delay:-5s}.svc:nth-child(3) .svc__win img{animation-delay:-10s}.svc:nth-child(4) .svc__win img{animation-delay:-14s}
-@keyframes breathe{from{scale:1}to{scale:1.07}}
+/* experiences: royal wallpaper, after Jamavar (Michelin, London): an ivory ground with a tone-on-tone embossed damask
+   (our own ogee-and-lotus drawing, img/svc/damask.svg). Low relief and no motion, so the text on it reads cleanly.
+   Photos keep the thin gold frame and tilt with a soft glare under the mouse. */
+#services{background:#efe7da url("img/svc/damask.svg") center top/160px 240px}
+.svc__ph{background:#f8f3ea}
 .svc__ph{transition:transform .5s var(--ease);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .svc__ph.tilt{transition:transform .12s linear}
 .svc__ph::after{content:"";position:absolute;inset:14px;pointer-events:none;opacity:0;transition:opacity .5s;mix-blend-mode:soft-light;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.9),rgba(255,255,255,0) 50%)}
 .svc__ph.tilt::after{opacity:1}
 @media (max-width:900px){.svc__ph::after{inset:10px}}
-@media (prefers-reduced-motion:reduce){.svcs__royal svg,.svc__win img{animation:none}.svcs__royal .ln{transition:none;stroke-dashoffset:0}.svcs__royal .dot{opacity:1}}
