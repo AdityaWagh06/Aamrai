@@ -658,3 +658,50 @@ body:has(.hd.hide) .mbar{top:14px}
   .guests__dots button[aria-current="true"]{width:26px;border-radius:4px;background-color:var(--gold)}
   .gv__frame{outline-offset:5px}
 }
+
+/* visit: the sign at night in an arch with the live open/closed status on it, beside an invitation card in the same gold
+   double rule and corner diamonds as the menu card: address, phone, hours (today marked), good-to-know, then the buttons */
+.visit{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.visit__ph{position:relative;aspect-ratio:4/5;margin:14px;overflow:visible;border-radius:0}
+.visit__ph::before{content:"";position:absolute;inset:-14px;border:1px solid rgba(156,118,51,.5);border-radius:999px 999px 22px 22px;pointer-events:none}
+.visit__ph img{border-radius:999px 999px 12px 12px;box-shadow:0 30px 60px -30px rgba(34,23,19,.5)}
+.visit__ph .status{position:absolute;left:50%;bottom:22px;translate:-50% 0;margin:0;white-space:nowrap;padding:11px 18px;border-radius:999px;background:rgba(252,250,246,.94);
+  color:var(--ink);font-size:16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.vcard{position:relative;padding:clamp(40px,4.4vw,64px) clamp(26px,4vw,60px);background:var(--paper);
+  box-shadow:inset 0 0 0 1px rgba(156,118,51,.5),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(156,118,51,.28),0 40px 80px -50px rgba(34,23,19,.35)}
+.vcard::before{content:"";position:absolute;inset:-5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") left top/11px 11px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") right top/11px 11px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") left bottom/11px 11px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") right bottom/11px 11px no-repeat}
+.vcard .h2{margin-top:14px}
+.vcard__orn{display:block;width:150px;height:9px;margin:22px 0 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") center/9px 9px no-repeat,linear-gradient(rgba(156,118,51,.45),rgba(156,118,51,.45)) center/100% 1px no-repeat}
+.vcard__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px 28px;margin-top:30px}
+.vitem{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-content:start}
+.vitem>*:not(.vitem__ic){grid-column:2}
+.vitem--wide{grid-column:1/-1;padding-top:28px;border-top:1px solid var(--line)}
+.vitem__ic{grid-row:1/span 3;width:40px;height:40px;padding:9px;border-radius:50%;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 0 0 1px rgba(156,118,51,.45)}
+.vitem h3{font:600 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.vitem address{margin-top:12px;font:400 clamp(18px,1.45vw,21px)/1.45 var(--serif);font-style:normal;color:var(--ink)}
+.vitem .visit__tel{margin-top:12px;font:400 clamp(17px,1.4vw,19px)/1.6 var(--serif);color:var(--ink)}
+.vitem__a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;justify-self:start;margin-top:12px;padding-bottom:4px;border-bottom:1px solid rgba(34,23,19,.25);
+  font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.vitem__a:hover{color:var(--gold);border-color:var(--gold)}
+.vitem .hours{margin-top:8px;max-width:none;border-top:0}
+.vitem .hours li{padding:11px 0;border-bottom:1px dotted rgba(156,118,51,.35);font-size:15px}
+.vitem .hours li:last-child{border-bottom:0}
+.vitem .hours li.today{color:var(--ink)}
+.vitem .hours li.today span:first-child::after{content:"Today";margin-left:10px;padding:3px 8px;border-radius:999px;background:var(--gold);color:var(--paper);font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;vertical-align:2px}
+.vcard__am{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.vcard__am li{padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;color:var(--ink2)}
+.vcard .visit__btns{margin-top:30px}
+@media (max-width:900px){
+  .visit{grid-template-columns:1fr;gap:56px}
+  .visit__ph{aspect-ratio:4/5;width:min(74%,380px);justify-self:center}
+}
+@media (max-width:640px){
+  .vcard{padding:36px 20px 28px}
+  .vcard__grid{grid-template-columns:1fr;gap:24px}
+  .vitem--wide{padding-top:24px}
+  .vitem--wide .vitem__ic{grid-row:1}.vitem--wide h3{align-self:center;margin-top:0}.vitem--wide .hours{grid-column:1/-1;margin-top:12px}
+  .vitem .hours li span:last-child{white-space:nowrap}
+  .vitem__ic{width:36px;height:36px;padding:8px}
+  .visit__ph .status{font-size:14px;padding:9px 14px}
+  .vcard .visit__btns .btn{flex:1 1 100%;justify-content:center}
+}
