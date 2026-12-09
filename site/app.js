@@ -106,6 +106,12 @@
       cap.textContent = ts[i].n; fav.hidden = !ts[i].top; };
     rows.forEach((r, i) => { r.addEventListener("mouseenter", () => show(i)); $(".tdish__b", r).addEventListener("click", () => { picked = true; show(i); });
       r.addEventListener("focusin", () => { picked = true; show(i); }); });
+    // tablets/phones: the photo is pinned as a band; whichever dish has scrolled up to the band's lower edge is shown
+    const pinned = matchMedia("(max-width:900px)"), band = $(".taste__ph", el);
+    addEventListener("scroll", () => { if (!pinned.matches) return;
+      const line = band.getBoundingClientRect().bottom + 30; let i = -1;
+      rows.forEach((r, k) => { if (r.getBoundingClientRect().top < line) i = k; });
+      if (i >= 0) { picked = true; show(i); } }, { passive: true });
     if (!calm) setInterval(() => { if (!picked && !document.hidden && !el.matches(":hover") && el.getBoundingClientRect().top < innerHeight) show((cur + 1) % ts.length); }, 3800);
   }
 
