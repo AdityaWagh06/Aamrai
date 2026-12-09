@@ -603,6 +603,7 @@ body:has(.hd.hide) .mbar{top:14px}
   .taste{gap:8px;align-items:start}
   .taste__ph{position:sticky;top:70px;z-index:2;justify-self:stretch;width:auto;margin:0 calc(50% - 50vw);aspect-ratio:auto;height:300px;
     background:var(--bg);box-shadow:0 16px 18px -4px var(--bg)}
+  .taste__ph.stuck{box-shadow:0 16px 18px -4px var(--bg),0 -90px 0 0 var(--bg)}  /* while pinned: solid up to the screen top, so no dish shows above the photo or through the glass header */
   .taste__ph::before{inset:auto;top:6px;left:calc(50% - 104px);width:208px;height:254px;border-radius:999px 999px 18px 18px}
   .taste__ph img{inset:auto;top:20px;left:calc(50% - 90px);width:180px;height:226px}
   .taste__fav{top:62px;right:calc(50% - 132px);width:66px;height:66px;font-size:12.5px}

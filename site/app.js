@@ -109,7 +109,8 @@
     // tablets/phones: the photo is pinned as a band; whichever dish has scrolled up to the band's lower edge is shown
     const pinned = matchMedia("(max-width:900px)"), band = $(".taste__ph", el);
     addEventListener("scroll", () => { if (!pinned.matches) return;
-      const line = band.getBoundingClientRect().bottom + 30; let i = -1;
+      const b = band.getBoundingClientRect(), line = b.bottom + 30; let i = -1;
+      band.classList.toggle("stuck", b.top <= parseFloat(getComputedStyle(band).top) + 4);
       rows.forEach((r, k) => { if (r.getBoundingClientRect().top < line) i = k; });
       if (i >= 0) { picked = true; show(i); } }, { passive: true });
     if (!calm) setInterval(() => { if (!picked && !document.hidden && !el.matches(":hover") && el.getBoundingClientRect().top < innerHeight) show((cur + 1) % ts.length); }, 3800);
