@@ -742,3 +742,7 @@ body:has(.hd.hide) .mbar{top:14px}
 .svc__orn--br{bottom:34px;right:34px;transform:scale(-1)}
 #services>.container{position:relative;z-index:1}
 @media (max-width:640px){.svc__orn{width:54px;opacity:.75}.svc__orn--tr{top:12px;right:12px}.svc__orn--bl{bottom:12px;left:12px}.svc__orn--br{bottom:12px;right:12px}}
+/* visit card: when the card itself is narrow (beside the photo on mid-size screens) its details go to one column */
+.vcard{container-type:inline-size}
+.visit__tel a{overflow-wrap:anywhere}
+@container (max-width:470px){.vcard__grid{grid-template-columns:1fr;gap:24px}}
