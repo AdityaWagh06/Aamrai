@@ -732,3 +732,5 @@ body:has(.hd.hide) .mbar{top:14px}
   .ft__btns .btn{flex:1 1 100%}
   .ft__legal{align-items:flex-start}
 }
+#guests .guests__head{margin-bottom:clamp(110px,9vw,140px)}
+@media (max-width:640px){#guests .guests__head{margin-bottom:28px}}
