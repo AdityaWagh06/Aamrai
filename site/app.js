@@ -79,11 +79,19 @@
 
   /* dish card, shared by the menu page and the home teaser */
   const ORDER = "https://www.aamraijackson.com/dashboard";  // the restaurant's ordering app; it has no per-dish links
-  const card = (d) => `<article class="dish"><div class="dish__ph"><img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async">${d.top ? '<span class="dish__fav">Most liked</span>' : ""}</div>
+  const card = (d) => `<article class="dish"><div class="dish__ph"><img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async">${d.top ? '<span class="seal"><span>Most<br>liked</span></span>' : ""}</div>
     <div class="dish__top"><h4>${esc(d.n)}</h4><b>$${d.p}</b></div>${d.d ? `<p>${esc(d.d)}</p>` : ""}
     <div class="dish__f"><span class="dish__tags">${d.t.map((t) => `<span class="tag" title="${TAGS[t] || t}">${t}</span>`).join("")}</span>
     <a class="dish__order" href="${ORDER}" target="_blank" rel="noopener" aria-label="Order ${esc(d.n)} online">Order <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div></article>`;
   const dishes = MENU.flatMap((s) => s.items);
+
+  /* menu page: the dishes marked most liked (from the restaurant's ordering app), in gold frames with a seal */
+  if ($("#favs")) {
+    const favs = dishes.filter((d) => d.top);
+    console.assert(favs.length === 3, "three most-liked dishes in data.js");
+    $("#favs").innerHTML = favs.map((d, i) => `<figure class="fav reveal${i ? " d" + i : ""}"><div class="fav__ph"><img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async"><span class="seal"><span>Most<br>liked</span></span></div>
+      <figcaption><span class="fav__k">0${i + 1}</span><span class="fav__t"><b>${esc(d.n)}</b><i>$${d.p}</i></span><p>${esc(d.d)}</p></figcaption></figure>`).join("");
+  }
 
   /* home: a few plates, the rest on menu.html */
   const TEASER = ["Saffron Korma", "Tandoori Platter", "Paneer Tikka Masala", "Garlic Naan"];
@@ -230,6 +238,36 @@
     rv.style.transform = `translate3d(${-step}px,0,0)`;
     setTimeout(() => { rv.style.transition = "none"; rv.append(first); rv.style.transform = "none"; }, 950);
   }, 1500);
+
+  /* catering enquiry: a short form in a dialog. With a Web3Forms key it is sent straight to the restaurant's inbox;
+     without one (or if sending fails) the visitor's email app opens with every answer filled in. */
+  const enq = $("#enquire");
+  if (enq) {
+    const FORM_KEY = "";  // shortcut: empty until the restaurant creates a free Web3Forms key for info@aamraijackson.com
+    const TO = "info@aamraijackson.com", f = $("form", enq), done = $(".enq__done", enq);
+    const LABELS = [["name", "Name"], ["phone", "Phone"], ["email", "Email"], ["date", "Date"], ["guests", "Guests"], ["occasion", "Occasion"], ["where", "Where"], ["notes", "Notes"]];
+    const body = (fd) => LABELS.map(([k, l]) => `${l}: ${fd.get(k) || "-"}`).join("\n");
+    console.assert(body(new Map([["name", "A"], ["guests", "40"]])).split("\n").length === 8, "enquiry lists every field");
+    $("input[name=date]", enq).min = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);  // today, local time
+    $$("[data-enquire]").forEach((a) => a.addEventListener("click", (e) => { if (!enq.showModal) return; e.preventDefault(); f.hidden = false; done.hidden = true; $(".enq__go", enq).hidden = false; enq.showModal(); }));
+    $("[data-close]", enq).addEventListener("click", () => enq.close());
+    enq.addEventListener("click", (e) => { if (e.target === enq) enq.close(); });  // a click on the backdrop closes it
+    const finish = (msg) => { done.textContent = msg; done.hidden = false; $(".enq__go", enq).hidden = true; done.scrollIntoView({ block: "nearest" }); };
+    const mail = (fd) => { location.href = `mailto:${TO}?subject=${encodeURIComponent(`Catering enquiry: ${fd.get("occasion")}, ${fd.get("date")}`)}&body=${encodeURIComponent(body(fd))}`;
+      finish("Your email app has opened with your enquiry filled in. Press send, and the team will be in touch."); };
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const fd = new FormData(f);
+      if (!FORM_KEY) return mail(fd);
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: FORM_KEY, subject: `Catering enquiry: ${fd.get("occasion")}, ${fd.get("date")}`, from_name: "Aamrai website", ...Object.fromEntries(fd) }) });
+        if (!r.ok) throw new Error(r.status);
+        f.reset(); finish("Thank you. Your enquiry is with the Aamrai team, and they will be in touch soon.");
+      } catch { mail(fd); }  // never lose an enquiry: fall back to the email app
+    });
+  }
 
   /* guest clips on phones: an endless swipe row that opens on clip 1. A copy of the three clips sits on each side of the real
      ones; when a swipe settles on a copy, the row jumps back by exactly one set, which shows the same picture, so it never ends. */
