@@ -799,35 +799,13 @@ body:has(.hd.hide) .mbar{top:14px}
 @media (max-width:560px){.enq__grid{grid-template-columns:1fr}.enq__x{top:12px;right:12px}}
 @media (prefers-reduced-motion:reduce){.enq[open]{animation:none}}
 
-/* menu page: guest favourites (the three most-liked dishes) in thin gold frames, the middle one lower; a gold seal marks
-   most-liked dishes here and on their menu cards; every dish photo gets a fine light inner rule */
-.favs__p{margin-top:16px;color:var(--ink2);font-size:15px;text-align:center}
-.favs__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);align-items:start;margin-top:clamp(40px,5vw,64px)}
-.fav:nth-child(2){margin-top:clamp(28px,4vw,64px)}
-.fav__ph{position:relative;aspect-ratio:4/5;padding:10px;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(156,118,51,.5),0 30px 50px -36px rgba(34,23,19,.45)}
-.fav__ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.fav:hover .fav__ph img{transform:scale(1.03)}
-.fav__ph .seal{top:-14px;right:-14px}
-.fav figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:14px;margin-top:20px}
-.fav__k{font:600 10.5px/2.2 var(--sans);letter-spacing:.2em;color:var(--gold)}
-.fav__t{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.fav__t b{font:400 clamp(20px,1.7vw,24px)/1.2 var(--serif);color:var(--ink)}
-.fav__t i{flex:none;font:400 20px/1 var(--serif);font-style:normal;color:var(--gold)}
-.fav figcaption p{grid-column:2;margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink2)}
+/* menu page: a gold seal marks the most-liked dishes; every dish photo gets a fine light inner rule */
 .seal{position:absolute;top:12px;right:12px;z-index:2;width:66px;height:66px;display:grid;place-items:center;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#c9a45a,#9c7633 55%,#7f5e26);color:#fcf7ec;text-align:center;
   font:600 8.5px/1.25 var(--sans);letter-spacing:.18em;text-transform:uppercase;
   box-shadow:inset 0 0 0 3px #9c7633,inset 0 0 0 4px rgba(252,247,236,.6),0 10px 22px -10px rgba(34,23,19,.6)}
 .seal span{transform:translateX(.09em)}
 .dish__ph::after{content:"";position:absolute;inset:8px;border:1px solid rgba(252,247,236,.5);border-radius:9px;pointer-events:none}
-@media (max-width:900px){
-  .favs__row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:16px 20px 8px;gap:16px}
-  .favs__row::-webkit-scrollbar{display:none}
-  .fav{scroll-snap-align:center}
-  .fav:nth-child(2){margin-top:0}
-  .fav__ph{padding:7px}
-  .fav__ph .seal{top:-10px;right:-6px}
-}
 @media (max-width:640px){
   .seal{width:52px;height:52px;font-size:7px;top:8px;right:8px}
   .dish__ph::after{inset:5px;border-radius:6px}

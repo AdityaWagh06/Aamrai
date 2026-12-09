@@ -85,14 +85,6 @@
     <a class="dish__order" href="${ORDER}" target="_blank" rel="noopener" aria-label="Order ${esc(d.n)} online">Order <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div></article>`;
   const dishes = MENU.flatMap((s) => s.items);
 
-  /* menu page: the dishes marked most liked (from the restaurant's ordering app), in gold frames with a seal */
-  if ($("#favs")) {
-    const favs = dishes.filter((d) => d.top);
-    console.assert(favs.length === 3, "three most-liked dishes in data.js");
-    $("#favs").innerHTML = favs.map((d, i) => `<figure class="fav reveal${i ? " d" + i : ""}"><div class="fav__ph"><img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async"><span class="seal"><span>Most<br>liked</span></span></div>
-      <figcaption><span class="fav__k">0${i + 1}</span><span class="fav__t"><b>${esc(d.n)}</b><i>$${d.p}</i></span><p>${esc(d.d)}</p></figcaption></figure>`).join("");
-  }
-
   /* home: a few plates, the rest on menu.html */
   const TEASER = ["Saffron Korma", "Tandoori Platter", "Paneer Tikka Masala", "Garlic Naan"];
   if ($("#teaser")) {
