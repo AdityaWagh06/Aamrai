@@ -705,3 +705,30 @@ body:has(.hd.hide) .mbar{top:14px}
   .visit__ph .status{font-size:14px;padding:9px 14px}
   .vcard .visit__btns .btn{flex:1 1 100%;justify-content:center}
 }
+
+/* footer: sand, an invitation (crest, the letter's line in script, a big serif line, the two actions) over a gold rule with a
+   diamond, the four columns, the legal row, and a huge tone-on-tone Aamrai cut off by the page edge; its letters rise in turn */
+.ft{background:var(--sand);padding:clamp(80px,9vw,120px) 0 0;overflow:hidden}
+.ft__invite{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:clamp(64px,7vw,96px);margin-bottom:clamp(56px,6vw,80px);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%239c7633'/%3E%3C/svg%3E") center bottom/11px 11px no-repeat,linear-gradient(90deg,transparent,rgba(156,118,51,.45) 20%,rgba(156,118,51,.45) 80%,transparent) center bottom 5px/100% 1px no-repeat}
+.ft__crest{width:64px;height:64px;object-fit:contain}
+.ft__script{margin-top:18px;font:400 clamp(26px,2.6vw,34px)/1.2 "Pinyon Script",cursive;color:var(--gold)}
+.ft__big{margin-top:10px;font:400 clamp(38px,5.4vw,76px)/1.05 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.ft__big em{color:var(--gold)}
+.ft__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.ft__legal{align-items:center;margin-top:clamp(56px,6vw,80px);gap:16px}
+.ft__top{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.ft__top{white-space:nowrap}
+.ft__top .ic{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .4s var(--ease)}
+.ft__top:hover .ic{transform:translateY(-3px)}
+.ft__word{display:flex;justify-content:center;margin:clamp(20px,3vw,40px) 0 0;font:400 clamp(110px,27vw,420px)/.72 var(--serif);letter-spacing:-.02em;
+  color:transparent;
+  user-select:none;pointer-events:none;height:.62em;overflow:hidden}
+.ft__word.reveal{opacity:1;transform:none}
+.ft__word span{display:inline-block;background:linear-gradient(180deg,rgba(156,118,51,.32),rgba(156,118,51,.08) 85%);-webkit-background-clip:text;background-clip:text;transform:translateY(60%);transition:transform 1.4s var(--ease) calc(var(--i) * .08s)}
+.ft__word.in span{transform:none}
+@media (prefers-reduced-motion:reduce){.ft__word span{transform:none;transition:none}}
+@media (max-width:640px){
+  .ft__btns .btn{flex:1 1 100%}
+  .ft__legal{align-items:flex-start}
+}
