@@ -253,7 +253,17 @@
       if (x < w * 0.5) grow.scrollLeft = x + w; else if (x >= w * 1.5) grow.scrollLeft = x - w;
     };
     grow.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(wrap, 140); }, { passive: true });
-    phone.addEventListener("change", home); addEventListener("load", home); home();
+    // phones: the centred clip sits full size, its neighbours step back a little; the dots show and pick the clip
+    const dots = $$(".guests__dots button"), all = [...grow.children];
+    let rt = false;
+    const look = () => { rt = false;
+      const mid = grow.scrollLeft + grow.clientWidth / 2; let best = 0, bd = 1e9;
+      all.forEach((f, k) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid); f.style.setProperty("--k", phone.matches ? Math.min(1, d / f.offsetWidth).toFixed(3) : "0"); if (d < bd) { bd = d; best = k; } });
+      dots.forEach((b, k) => b.setAttribute("aria-current", String(k === best % real.length))); };
+    grow.addEventListener("scroll", () => { if (!rt) { rt = true; requestAnimationFrame(look); } }, { passive: true });
+    dots.forEach((b, k) => b.addEventListener("click", () => { const f = real[k]; grow.scrollTo({ left: f.offsetLeft - (grow.clientWidth - f.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); }));
+    addEventListener("resize", look);
+    phone.addEventListener("change", () => { home(); look(); }); addEventListener("load", () => { home(); look(); }); home(); look();
     console.assert(grow.children.length === real.length * 3, "guest row holds a copy on each side");
   }
 

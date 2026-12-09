@@ -640,3 +640,21 @@ body:has(.hd.hide) .mbar{top:14px}
   .rframe figcaption{margin-top:12px;font-size:16px;gap:10px}
 }
 @media (max-width:640px){.room__sw{gap:12px 18px}.room__sw li{font-size:9.5px;letter-spacing:.16em}.room__sw i{width:20px;height:20px}}
+
+/* guests, now its own ivory section between the sand room and the sand guest book: a line of intro, a second gold rule
+   around each arched film, a gentle lift on hover; on phones the centred film sits full size, its neighbours step back,
+   and three dots show and pick the film */
+#guests .guests{margin-top:0}
+.guests__p{max-width:44ch;margin-top:18px;color:var(--ink2);font-size:15px;line-height:1.65;text-wrap:balance}
+.gv__frame{outline:1px solid rgba(156,118,51,.28);outline-offset:7px;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+@media (hover:hover){.gv:hover .gv__frame{transform:translateY(-8px);box-shadow:0 60px 80px -45px rgba(70,45,20,.6)}}
+.guests__dots{display:none}
+@media (max-width:640px){
+  .guests__row{scroll-snap-type:x mandatory;scroll-padding:0;padding:16px 15% 8px;gap:12px}
+  .gv{flex:0 0 70%;scroll-snap-align:center;scale:calc(1 - var(--k,0) * .1);opacity:calc(1 - var(--k,0) * .45);transform-origin:50% 60%}
+  .gv figcaption{margin-top:16px}
+  .guests__dots{display:flex;justify-content:center;gap:2px;margin-top:12px}
+  .guests__dots button{box-sizing:content-box;width:8px;height:8px;padding:9px 4px;background-clip:content-box;border:0;border-radius:50%;background-color:rgba(156,118,51,.3);transition:width .4s var(--ease),background-color .4s}
+  .guests__dots button[aria-current="true"]{width:26px;border-radius:4px;background-color:var(--gold)}
+  .gv__frame{outline-offset:5px}
+}
