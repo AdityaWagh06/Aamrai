@@ -609,3 +609,34 @@ body:has(.hd.hide) .mbar{top:14px}
   .taste__fav{top:62px;right:calc(50% - 132px);width:66px;height:66px;font-size:12.5px}
   .taste__ph figcaption{bottom:14px;font-size:26px}
 }
+
+/* the room: a palette of the room's own colours, a panorama that opens from an arched window as you scroll (after the
+   scroll-opened images on Aman's sites), then three photographs in thin gold frames, staggered like pictures on a wall */
+.room__sw{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px}
+.room__sw li{display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+.room__sw i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--sand),0 0 0 4px rgba(156,118,51,.45)}
+.room__pano{--p:1;position:relative;margin-top:clamp(40px,5vw,64px);aspect-ratio:21/9;overflow:hidden;
+  clip-path:inset(0 calc((1 - var(--p)) * 24%) round calc((1 - var(--p)) * 600px) calc((1 - var(--p)) * 600px) 6px 6px)}
+.room__pano img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - var(--p) * .18))}
+.room__pano figcaption,.rframe figcaption{display:flex;align-items:baseline;gap:14px;font:400 italic clamp(18px,1.6vw,22px)/1.2 var(--serif);color:var(--ink)}
+.room__pano figcaption{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);padding:12px 20px 12px 16px;background:rgba(252,250,246,.92);
+  opacity:calc((var(--p) - .7) * 3.4)}
+.room__pano figcaption span,.rframe figcaption span{font:600 10.5px/1 var(--sans);font-style:normal;letter-spacing:.2em;color:var(--gold)}
+.room__trio{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:clamp(24px,3.4vw,52px);align-items:start;margin-top:clamp(56px,7vw,96px)}
+.rframe{transform:translate3d(0,var(--y,0px),0)}
+.rframe--low{margin-top:clamp(40px,6vw,90px)}
+.rframe__ph{position:relative;aspect-ratio:4/5;padding:10px;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(156,118,51,.5),0 30px 50px -36px rgba(34,23,19,.45)}
+.rframe__ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.rframe__ph{overflow:hidden}
+.rframe:hover .rframe__ph img{transform:scale(1.04)}
+.rframe figcaption{margin-top:18px}
+@media (max-width:900px){
+  .room__pano{aspect-ratio:4/5;clip-path:inset(0 calc((1 - var(--p)) * 12%) round calc((1 - var(--p)) * 400px) calc((1 - var(--p)) * 400px) 6px 6px)}
+  .room__trio{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .room__trio .rframe:first-child{grid-column:1/-1}
+  .room__trio .rframe:first-child .rframe__ph{aspect-ratio:4/3}
+  .rframe--low{margin-top:0}
+  .rframe__ph{padding:7px}
+  .rframe figcaption{margin-top:12px;font-size:16px;gap:10px}
+}
+@media (max-width:640px){.room__sw{gap:12px 18px}.room__sw li{font-size:9.5px;letter-spacing:.16em}.room__sw i{width:20px;height:20px}}

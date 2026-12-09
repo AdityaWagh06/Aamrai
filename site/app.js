@@ -209,6 +209,18 @@
     });
   }
 
+  /* the room: the panorama opens from an arched window to the full width as it scrolls in; the three framed photos
+     drift at slightly different speeds on desktop. Both still for reduced motion. */
+  const pano = $(".room__pano");
+  if (pano && !calm) {
+    const frames = $$(".rframe"), wide = matchMedia("(min-width:901px)");
+    let tick = false;
+    const room = () => { tick = false; const vh = innerHeight, r = pano.getBoundingClientRect();
+      pano.style.setProperty("--p", Math.min(1, Math.max(0, (vh - r.top) / (vh * .8))).toFixed(3));
+      frames.forEach((f) => { const c = f.getBoundingClientRect(); f.style.setProperty("--y", wide.matches ? ((c.top + c.height / 2 - vh / 2) * f.dataset.speed).toFixed(1) + "px" : "0px"); }); };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(room); } }, { passive: true }); addEventListener("resize", room); room();
+  }
+
   /* guest book: every 1.5 s the row slides one card left, then that card moves to the end (endless loop). Pauses on hover and in background tabs. */
   const rv = $("#rvTrack");
   if (rv && !calm) setInterval(() => {
