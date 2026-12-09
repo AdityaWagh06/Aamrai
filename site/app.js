@@ -88,8 +88,25 @@
   /* home: a few plates, the rest on menu.html */
   const TEASER = ["Saffron Korma", "Tandoori Platter", "Paneer Tikka Masala", "Garlic Naan"];
   if ($("#teaser")) {
-    $("#teaser").innerHTML = TEASER.map((n) => dishes.find((d) => d.n === n)).map(card).join("");
-    console.assert($$("#teaser .dish").length === TEASER.length, "every teaser dish must be on the menu");
+    // a framed menu card beside one large arched photo; the photo follows the dish you point at, tap or focus,
+    // and turns to the next plate on its own every few seconds until someone picks one
+    const ts = TEASER.map((n) => dishes.find((d) => d.n === n)), RN = ["I", "II", "III", "IV"], el = $("#teaser");
+    console.assert(ts.every(Boolean), "every teaser dish must be on the menu");
+    el.innerHTML = `<figure class="taste__ph">${ts.map((d, i) => `<img src="${dishImg(d.n)}" alt="${esc(d.n)}" loading="lazy" decoding="async"${i ? "" : ' class="on"'}>`).join("")}
+      <span class="taste__fav"${ts[0].top ? "" : " hidden"}>Most liked</span><figcaption>${esc(ts[0].n)}</figcaption></figure>
+      <div class="taste__card"><p class="taste__k">Aamrai · Jackson</p><span class="taste__orn" aria-hidden="true"></span><ol>${ts.map((d, i) => `
+        <li class="tdish${i ? "" : " on"}"><img class="tdish__th" src="${dishImg(d.n)}" alt="" loading="lazy" decoding="async">
+          <div><button class="tdish__b" type="button" aria-pressed="${!i}"><span class="tdish__no">${RN[i]}</span><span class="tdish__n">${esc(d.n)}</span><i aria-hidden="true"></i><b>$${d.p}</b></button>
+          ${d.d ? `<p>${esc(d.d)}</p>` : ""}<div class="tdish__f"><span class="dish__tags">${d.t.map((t) => `<span class="tag" title="${TAGS[t] || t}">${t}</span>`).join("")}</span>
+          <a class="tdish__o" href="${ORDER}" target="_blank" rel="noopener" aria-label="Order ${esc(d.n)} online">Order <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></div></div></li>`).join("")}</ol></div>`;
+    const imgs = $$(".taste__ph img", el), rows = $$(".tdish", el), cap = $("figcaption", el), fav = $(".taste__fav", el);
+    let cur = 0, picked = false;
+    const show = (i) => { if (i === cur) return; cur = i;
+      imgs.forEach((m, k) => m.classList.toggle("on", k === i)); rows.forEach((r, k) => { r.classList.toggle("on", k === i); $(".tdish__b", r).setAttribute("aria-pressed", k === i); });
+      cap.textContent = ts[i].n; fav.hidden = !ts[i].top; };
+    rows.forEach((r, i) => { r.addEventListener("mouseenter", () => show(i)); $(".tdish__b", r).addEventListener("click", () => { picked = true; show(i); });
+      r.addEventListener("focusin", () => { picked = true; show(i); }); });
+    if (!calm) setInterval(() => { if (!picked && !document.hidden && !el.matches(":hover") && el.getBoundingClientRect().top < innerHeight) show((cur + 1) % ts.length); }, 3800);
   }
 
   /* menu page: course tiles + sticky chips + search over the whole printed menu and the bar */
