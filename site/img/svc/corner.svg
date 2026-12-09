@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none" stroke="#9c7633" stroke-linecap="round" stroke-linejoin="round">
+  <!-- drawn for the top-left corner; CSS mirrors it into the other corners -->
+  <path d="M4 100V22Q4 4 22 4H100" stroke-width="1"/>
+  <path d="M100 1L103 4L100 7L97 4Z M1 100L4 97L7 100L4 103Z" fill="#9c7633" stroke="none"/>
+  <path d="M22 22C42 25 70 42 84 78C56 68 32 48 22 22Z" fill="#9c7633" fill-opacity=".1" stroke-width="1"/>
+  <path d="M24 24C44 34 66 52 82 76" stroke-width=".7" opacity=".55"/>
+  <path d="M24 24C36 16 54 17 66 26C52 32 36 31 24 24Z" fill="#9c7633" fill-opacity=".08" stroke-width=".85"/>
+  <circle cx="90" cy="88" r="1.5" fill="#9c7633" stroke="none"/>
+  <circle cx="96" cy="95" r="1" fill="#9c7633" stroke="none"/>
+</svg>

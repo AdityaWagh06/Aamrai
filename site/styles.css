@@ -734,3 +734,11 @@ body:has(.hd.hide) .mbar{top:14px}
 }
 #guests .guests__head{margin-bottom:clamp(110px,9vw,140px)}
 @media (max-width:640px){#guests .guests__head{margin-bottom:28px}}
+
+/* experiences: a gold mango-leaf corner piece inside the frame, top right and both bottom corners (mirrored from one drawing) */
+.svc__orn{position:absolute;z-index:0;width:clamp(84px,8vw,124px);aspect-ratio:1;background:url(img/svc/corner.svg?v=2) center/contain no-repeat;pointer-events:none;opacity:.9}
+.svc__orn--tr{top:34px;right:34px;transform:scaleX(-1)}
+.svc__orn--bl{bottom:34px;left:34px;transform:scaleY(-1)}
+.svc__orn--br{bottom:34px;right:34px;transform:scale(-1)}
+#services>.container{position:relative;z-index:1}
+@media (max-width:640px){.svc__orn{width:54px;opacity:.75}.svc__orn--tr{top:12px;right:12px}.svc__orn--bl{bottom:12px;left:12px}.svc__orn--br{bottom:12px;right:12px}}
