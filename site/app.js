@@ -261,7 +261,7 @@
     });
   }
 
-  /* guest clips on phones: an endless swipe row that opens on clip 1. A copy of the three clips sits on each side of the real
+  /* guest clips on phones: an endless swipe row that opens on clip 1. A copy of the clips sits on each side of the real
      ones; when a swipe settles on a copy, the row jumps back by exactly one set, which shows the same picture, so it never ends. */
   const grow = $(".guests__row");
   if (grow) {
@@ -274,7 +274,7 @@
     });
     grow.prepend(...copies()); grow.append(...copies());
     const phone = matchMedia("(max-width:640px)");
-    const setW = () => real[0].offsetLeft - grow.firstElementChild.offsetLeft;  // one set of three, gaps included
+    const setW = () => real[0].offsetLeft - grow.firstElementChild.offsetLeft;  // one full set, gaps included
     const home = () => { if (phone.matches) grow.scrollLeft = setW(); };
     let t;
     const wrap = () => {
