@@ -191,6 +191,7 @@
     const sync = () => {
       const ph = $(".svc__ph", row); wrap.style.setProperty("--mid", ph.offsetTop + ph.offsetHeight / 2 + "px");  // centre arrows on the photos
       prev.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+      const span = row.scrollWidth - row.clientWidth; wrap.style.setProperty("--p", span > 0 ? (row.scrollLeft / span).toFixed(3) : "1");  // progress line
     };
     const step = (d) => row.scrollBy({ left: d * (row.firstElementChild.offsetWidth + 16), behavior: calm ? "auto" : "smooth" });
     prev.addEventListener("click", () => step(-1)); next.addEventListener("click", () => step(1));
@@ -309,7 +310,11 @@
   }));
 
   /* reveals */
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  // cards in a sideways swipe row all show together, so ones swiped in later don't rise as they arrive
+  // (and their photos start loading now, not when swiped to: lazy loading only looks ahead vertically)
+  const show = (el) => { el.classList.add("in"); io.unobserve(el); $$("img[loading=lazy]", el).forEach((i) => { i.loading = "eager"; }); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return;
+    const r = e.target.closest(".svcs__row, .guests__row"); (r ? $$(".reveal", r) : [e.target]).forEach(show); }), { rootMargin: "0px 0px -8% 0px" });
   $$(".reveal").forEach((el) => io.observe(el));
 
 })();
