@@ -517,7 +517,7 @@ body:has(.hd.hide) .mbar{top:14px}
 
 /* hero reel: never show the browser's own play button (iPhone draws one when autoplay is refused); taps go to the page, which starts the reel */
 .hero__img{pointer-events:none}
-.hero__img video::-webkit-media-controls,.hero__img video::-webkit-media-controls-start-playback-button,.hero__img video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+.hero__img video::-webkit-media-controls,.hero__img video::-webkit-media-controls-start-playback-button,.hero__img video::-webkit-media-controls-overlay-play-button,.gv video::-webkit-media-controls,.gv video::-webkit-media-controls-start-playback-button,.gv video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 @media (min-width:641px){.gv--clone{display:none}}  /* copies exist only for the endless phone row */
 @media (min-width:1101px){.mgrid--teaser{grid-template-columns:repeat(4,1fr)}}  /* four teaser dishes in one row on desktop */
 .mgrid--teaser+.mfoot{margin-top:44px}

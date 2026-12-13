@@ -300,8 +300,12 @@
 
   /* guest clips: play only while on screen; the speaker button gives one clip sound (and mutes the others) */
   const gvs = $$(".gv video");
-  const gio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+  const seen = new Set();
+  const gio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.25 });
   gvs.forEach((v) => gio.observe(v));
+  // autoplay refused (iPhone Low Power Mode, battery saver): a touch is allowed to start video, so start the clips on screen then
+  if (!calm) ["touchend", "click"].forEach((ev) => addEventListener(ev, () => seen.forEach((v) => v.paused && v.play().catch(() => {})), { passive: true }));
   $$(".gv__sound").forEach((btn) => btn.addEventListener("click", () => {
     const v = btn.parentElement.querySelector("video"), on = v.muted;
     gvs.forEach((o) => { o.muted = true; o.parentElement.querySelector(".gv__sound").setAttribute("aria-pressed", "false"); });
