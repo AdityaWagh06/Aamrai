@@ -34,6 +34,7 @@
   KICK.forEach((e) => addEventListener(e, kick, { passive: true }));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
   vids.forEach((v) => v.addEventListener("canplay", kick));
+  vids[0].addEventListener("playing", () => $("#heroReel").classList.add("live"), { once: true });  // lift the still photo
   kick();
   const cut = () => {
     const now = vids[layer], next = vids[1 - layer];
@@ -303,7 +304,7 @@
   const seen = new Set();
   const gio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
     e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.25 });
-  gvs.forEach((v) => gio.observe(v));
+  gvs.forEach((v) => { gio.observe(v); v.addEventListener("playing", () => v.parentElement.classList.add("live"), { once: true }); });
   // autoplay refused (iPhone Low Power Mode, battery saver): a touch is allowed to start video, so start the clips on screen then
   if (!calm) ["touchend", "click"].forEach((ev) => addEventListener(ev, () => seen.forEach((v) => v.paused && v.play().catch(() => {})), { passive: true }));
   $$(".gv__sound").forEach((btn) => btn.addEventListener("click", () => {
